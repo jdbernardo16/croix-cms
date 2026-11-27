@@ -50,7 +50,7 @@ matched by stable keys:
 | Legal pages | `SeedKey`, falling back to `URLSegment`; the URL segment is restored from the seed |
 | Projects | `SeedKey`, falling back to `URLSegment`; project slugs stay editor-controlled |
 | Repeaters | Owning page plus `SeedKey` |
-| Navigation links | SiteConfig plus `Label` |
+| Navigation links | SiteConfig plus `SeedKey` (derived from the link URL, with a `Label` fallback for existing rows) |
 | Images | Destination filename under `Uploads/Seed/` |
 
 Image paths are validated before import: absolute paths, `..` segments, and
@@ -65,6 +65,8 @@ The seed writes content to the draft stage and publishes only what it owns.
 - If an editor has unpublished changes in any other field, the seed still
   updates its own fields in draft but leaves the page unpublished and prints a
   warning. The editor decides when to publish their work.
+- Adopting the CMS default `/home` page follows the same policy: editor changes
+  on that page are preserved in draft and are not published by the seed.
 - Repeater records the seed writes are published individually. Editor-created
   records that the seed did not touch are never published.
 
@@ -105,14 +107,19 @@ requests.
 
 1. `db:build --flush`
 2. Runs the seed.
-3. Runs the seed again and requires `0 created, 0 updated`.
-4. `graphql:build`
-5. Queries every top-level field and checks for data.
-6. Confirms the public schema exposes no mutations.
+3. Runs the seed again, requires `0 created, 0 updated`, and compares every
+   repeater/page total from the two runs.
+4. Runs the assertion self-test, then `graphql:build`.
+5. Queries every top-level field and checks expected seed values (titles,
+   slugs, ordered counts, image dimensions, legal content, and a project slug
+   derived from the `projects` query).
+6. Confirms the public schema exposes no mutations and that `data.__schema`
+   is present.
 
 Requirements: `curl`, `python3`, and a running site that serves the GraphQL
 endpoint. The default endpoint is `http://localhost:8000/public/graphql`; the
-script exits non-zero on any failure.
+script exits non-zero on any failure. Assertions live in
+`scripts/smoke_assert.py`; update them when the seeded content changes.
 
 ```sh
 scripts/smoke.sh
@@ -134,3 +141,4 @@ Set `SAKE_BIN` to use a different `sake` binary.
 - `app/_graphql/schema.yml` — public schema
 - `app/seed` — content JSON and seed images
 - `scripts/smoke.sh` — local end-to-end check
+- `scripts/smoke_assert.py` — GraphQL seed-value assertions used by the smoke test

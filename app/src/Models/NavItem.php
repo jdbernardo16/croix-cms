@@ -14,6 +14,8 @@ use SilverStripe\SiteConfig\SiteConfig;
 class NavItem extends DataObject
 {
     private static $db = [
+        // Stable identity for seed-managed links; hidden from the CMS.
+        'SeedKey' => 'Varchar(100)',
         'Label' => 'Varchar(100)',
         'URL' => 'Varchar(255)',
         'SortOrder' => 'Int',
@@ -45,7 +47,7 @@ class NavItem extends DataObject
         $fields = parent::getCMSFields();
 
         // The owning SiteConfig is assigned by the grid field relation.
-        $fields->removeByName('SiteConfigID');
+        $fields->removeByName(['SiteConfigID', 'SeedKey']);
 
         return $fields;
     }

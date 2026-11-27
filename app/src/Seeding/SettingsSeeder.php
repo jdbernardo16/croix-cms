@@ -77,6 +77,7 @@ final class SettingsSeeder extends Seeder
         }
 
         $seenLabels = [];
+        $seenSeedKeys = [];
         $navCreated = 0;
         $navUpdated = 0;
 
@@ -86,34 +87,76 @@ final class SettingsSeeder extends Seeder
             }
 
             $label = (string) $item['Label'];
+            $url = (string) ($item['URL'] ?? '');
+
+            // Links are identified by their target URL because it is stable
+            // across label changes. Fall back to the first-run label when the
+            // JSON does not provide a URL.
+            $seedKey = trim((string) ($item['SeedKey'] ?? ''));
+
+            if ($seedKey === '') {
+                $seedKey = $url !== '' ? $url : $label;
+            }
 
             if (isset($seenLabels[$label])) {
                 throw new RuntimeException(sprintf('settings.json NavItems contains duplicate Label "%s".', $label));
             }
 
+            if (isset($seenSeedKeys[$seedKey])) {
+                throw new RuntimeException(sprintf('settings.json NavItems contains duplicate SeedKey "%s".', $seedKey));
+            }
+
             $seenLabels[$label] = true;
+            $seenSeedKeys[$seedKey] = true;
 
             /** @var NavItem|null $record */
             $record = NavItem::get()
                 ->filter([
                     'SiteConfigID' => $config->ID,
-                    'Label' => $label,
+                    'SeedKey' => $seedKey,
                 ])
                 ->first();
+
+            if (!$record) {
+                // Existing rows predate SeedKey: adopt them by their label so
+                // the next run can match by the stable key.
+                $record = NavItem::get()
+                    ->filter([
+                        'SiteConfigID' => $config->ID,
+                        'Label' => $label,
+                    ])
+                    ->first();
+            }
 
             $isNew = !$record;
 
             if ($isNew) {
                 $record = NavItem::create();
                 $record->SiteConfigID = $config->ID;
-                $record->Label = $label;
+            } else {
+                $conflict = NavItem::get()
+                    ->filter([
+                        'SiteConfigID' => $config->ID,
+                        'SeedKey' => $seedKey,
+                    ])
+                    ->exclude('ID', $record->ID)
+                    ->first();
+
+                if ($conflict) {
+                    throw new RuntimeException(sprintf(
+                        'settings.json NavItem SeedKey "%s" matches multiple links.',
+                        $seedKey
+                    ));
+                }
             }
 
-            $changed = $this->applyFields($record, [
-                'URL' => (string) ($item['URL'] ?? ''),
+            $changed = $this->applySeedKey($record, $seedKey);
+            $changed += $this->applyFields($record, [
+                'Label' => $label,
+                'URL' => $url,
                 'SortOrder' => (int) ($item['SortOrder'] ?? ($index + 1)),
                 'ShowInFooter' => (bool) ($item['ShowInFooter'] ?? false),
-            ], ['URL', 'SortOrder', 'ShowInFooter']);
+            ], ['Label', 'URL', 'SortOrder', 'ShowInFooter']);
 
             if ($isNew || $changed > 0) {
                 $record->write();

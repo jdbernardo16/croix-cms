@@ -169,7 +169,13 @@ final class HomeSeeder extends Seeder
     }
 
     /**
-     * Reclassify the untouched CMS default home page, if that is safe.
+     * Reclassify the CMS default home page.
+     *
+     * The candidate must still be a plain Page at /home; reclassifying any
+     * other page type (or a child page) would orphan its own table data, so
+     * those cases fall through to a new HomePage. Editor changes on the
+     * candidate are preserved in draft and protected from publication by the
+     * seeder's publish policy.
      *
      * @return array{0: HomePage, 1: bool, 2: bool} [page, created, adopted]
      */
@@ -182,9 +188,6 @@ final class HomeSeeder extends Seeder
             ])
             ->first();
 
-        // Only adopt the untouched CMS default home page. Reclassifying any
-        // other page type (or a child page) would orphan its own table data,
-        // so those cases fall through to a new HomePage.
         $canAdopt = $candidate
             && get_class($candidate) === Page::class
             && $candidate->isHomePage();

@@ -472,11 +472,17 @@ abstract class Seeder
      */
     private function hasUnmanagedDraftChanges(SiteTree $page, array $managedFields): bool
     {
+        // Use the base class: adopting the CMS default home page reclasses the
+        // draft from Page to HomePage, while the live row is still a Page.
+        // Looking up the live row by the draft class would miss it and fail
+        // open, publishing the editor's unmanaged changes.
         /** @var SiteTree|null $live */
-        $live = Versioned::get_by_stage(get_class($page), Versioned::LIVE)->byID($page->ID);
+        $live = Versioned::get_by_stage(SiteTree::class, Versioned::LIVE)->byID($page->ID);
 
         if (!$live) {
-            return false;
+            // No live row for a page we believe is published is an
+            // inconsistent state. Fail safe and leave publishing to an editor.
+            return $page->isPublished();
         }
 
         $managed = array_fill_keys(self::BOOKKEEPING_FIELDS, true);
