@@ -1,0 +1,49 @@
+{
+  "Title": "Contact",
+  "MenuTitle": "Contact",
+  "URLSegment": "contact",
+  "MetaTitle": "Contact — CROIX",
+  "MetaDescription": "Send architectural drawings, reflected ceiling plans, mood images, and your target schedule to CROIX for a lighting design or photometric verification proposal.",
+  "HeroSection": "Contact",
+  "HeroEyebrow": "Start a project",
+  "HeroTitle": "Send the drawings.",
+  "HeroIntro": "DWG, RVT, or PDF. Add mood images, your preferred package, and a target schedule. We will review the drawings and come back with a clear fee proposal within a few days.",
+  "HeroStatOneValue": "02",
+  "HeroStatOneLabel": "Studios, one team",
+  "HeroStatTwoValue": "05",
+  "HeroStatTwoLabel": "Leadership disciplines",
+  "SupplierNoteLabel": "For suppliers & contractors",
+  "SupplierNoteBody": "Have a fixture list or a tender? Use the same form and note “supplier tender” in the project notes. Photometric verification has its own fast-track scope.",
+  "SupplierNoteLinkLabel": "See the packages",
+  "SupplierNoteLinkURL": "/services",
+  "StepsEyebrow": "What happens next",
+  "StepsTitle": "No black box.",
+  "StepsIntro": "The first reply is not a sales deck. It is a review of your drawings, a short set of questions, and a scope that matches the stage you are actually at.",
+  "ContactSteps": [
+    {
+      "SeedKey": "review",
+      "Number": "01",
+      "Title": "We review the drawings",
+      "Body": "We check the scope, the project stage, and the technical questions that need an answer before a fee can be meaningful."
+    },
+    {
+      "SeedKey": "brief",
+      "Number": "02",
+      "Title": "We confirm the brief",
+      "Body": "A short call or email aligns the package, the deliverables, the schedule, and who else is in the design team."
+    },
+    {
+      "SeedKey": "proposal",
+      "Number": "03",
+      "Title": "You receive a fee proposal",
+      "Body": "A clear scope and fee — usually within a few days — with the assumptions and exclusions stated up front."
+    }
+  ],
+  "CtaEyebrow": "Start here",
+  "CtaTitle": "Send the drawings.",
+  "CtaText": "DWG, RVT, or PDF. Add mood images, your preferred package, and a target schedule. We will review the drawings and come back with a clear fee proposal within a few days.",
+  "CtaButtonLabel": "Start a project",
+  "CtaButtonURL": "/contact",
+  "CtaEmail": "info@croixlighting.com.ph",
+  "CtaPhone": "+63 969 222 8111"
+}

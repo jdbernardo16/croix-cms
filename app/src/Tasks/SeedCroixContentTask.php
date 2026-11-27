@@ -2,13 +2,28 @@
 
 namespace App\Tasks;
 
+use App\Models\Audience;
+use App\Models\BenchGroup;
+use App\Models\ContactStep;
 use App\Models\DisciplineCard;
 use App\Models\GalleryImage;
+use App\Models\ModelCard;
 use App\Models\NavItem;
+use App\Models\Principle;
+use App\Models\ServicePackage;
+use App\Models\ServicePhase;
 use App\Models\StatItem;
 use App\Models\StepItem;
+use App\Models\TeamMember;
+use App\Models\TimelineItem;
+use App\PageTypes\ContactPage;
 use App\PageTypes\HomePage;
+use App\PageTypes\LegalPage;
 use App\PageTypes\ProjectPage;
+use App\PageTypes\ServicesPage;
+use App\PageTypes\StudioPage;
+use App\PageTypes\TeamPage;
+use App\PageTypes\WorkPage;
 use Page;
 use RuntimeException;
 use SilverStripe\Assets\Image;
@@ -174,6 +189,199 @@ class SeedCroixContentTask extends BuildTask
     ];
 
     /**
+     * Scalar WorkPage fields managed by work.json.
+     */
+    private const WORK_FIELDS = [
+        'Title',
+        'MenuTitle',
+        'MetaTitle',
+        'MetaDescription',
+        'HeroSection',
+        'HeroEyebrow',
+        'HeroTitle',
+        'HeroIntro',
+        'NoteLabel',
+        'NoteBody',
+        'CtaEyebrow',
+        'CtaTitle',
+        'CtaText',
+        'CtaButtonLabel',
+        'CtaButtonURL',
+        'CtaEmail',
+        'CtaPhone',
+    ];
+
+    /**
+     * Scalar ServicesPage fields managed by services.json.
+     */
+    private const SERVICES_FIELDS = [
+        'Title',
+        'MenuTitle',
+        'MetaTitle',
+        'MetaDescription',
+        'HeroSection',
+        'HeroEyebrow',
+        'HeroTitle',
+        'HeroIntro',
+        'HeroStatOneValue',
+        'HeroStatOneLabel',
+        'HeroStatTwoValue',
+        'HeroStatTwoLabel',
+        'ProblemEyebrow',
+        'ProblemTitle',
+        'ProblemBody',
+        'ProblemBullets',
+        'AudiencesEyebrow',
+        'AudiencesTitle',
+        'AudiencesIntro',
+        'PackagesEyebrow',
+        'PackagesTitle',
+        'PackagesIntro',
+        'VolumeLabel',
+        'VolumeBody',
+        'VolumeValue',
+        'PhasesEyebrow',
+        'PhasesTitle',
+        'PhasesIntro',
+        'PlatformsLabel',
+        'Platforms',
+        'StandardsLabel',
+        'Standards',
+        'CtaEyebrow',
+        'CtaTitle',
+        'CtaText',
+        'CtaButtonLabel',
+        'CtaButtonURL',
+        'CtaEmail',
+        'CtaPhone',
+    ];
+
+    /**
+     * Scalar StudioPage fields managed by studio.json.
+     */
+    private const STUDIO_FIELDS = [
+        'Title',
+        'MenuTitle',
+        'MetaTitle',
+        'MetaDescription',
+        'HeroSection',
+        'HeroEyebrow',
+        'HeroTitle',
+        'HeroIntro',
+        'WhoEyebrow',
+        'WhoTitle',
+        'WhoLead',
+        'WhoParagraphs',
+        'WhoImageAlt',
+        'WhoImageCaptionLeft',
+        'WhoImageCaptionRight',
+        'MissionLabel',
+        'MissionTitle',
+        'MissionBody',
+        'VisionLabel',
+        'VisionTitle',
+        'VisionBody',
+        'TimelineEyebrow',
+        'TimelineTitle',
+        'TimelineIntro',
+        'ModelEyebrow',
+        'ModelTitleLine1',
+        'ModelTitleLine2',
+        'ModelIntro',
+        'PrinciplesEyebrow',
+        'PrinciplesTitle',
+        'PrinciplesIntro',
+        'StandardsLabel',
+        'Standards',
+        'CtaEyebrow',
+        'CtaTitle',
+        'CtaText',
+        'CtaButtonLabel',
+        'CtaButtonURL',
+        'CtaEmail',
+        'CtaPhone',
+    ];
+
+    /**
+     * Scalar TeamPage fields managed by team.json.
+     */
+    private const TEAM_FIELDS = [
+        'Title',
+        'MenuTitle',
+        'MetaTitle',
+        'MetaDescription',
+        'HeroSection',
+        'HeroEyebrow',
+        'HeroTitle',
+        'HeroIntro',
+        'HeroStatOneValue',
+        'HeroStatOneLabel',
+        'HeroStatTwoValue',
+        'HeroStatTwoLabel',
+        'BenchLabel',
+        'BenchIntro',
+        'WiderBenchEyebrow',
+        'WiderBenchTitle',
+        'WiderBenchIntro',
+        'CtaEyebrow',
+        'CtaTitle',
+        'CtaText',
+        'CtaButtonLabel',
+        'CtaButtonURL',
+        'CtaEmail',
+        'CtaPhone',
+    ];
+
+    /**
+     * Scalar ContactPage fields managed by contact.json.
+     */
+    private const CONTACT_FIELDS = [
+        'Title',
+        'MenuTitle',
+        'MetaTitle',
+        'MetaDescription',
+        'HeroSection',
+        'HeroEyebrow',
+        'HeroTitle',
+        'HeroIntro',
+        'HeroStatOneValue',
+        'HeroStatOneLabel',
+        'HeroStatTwoValue',
+        'HeroStatTwoLabel',
+        'SupplierNoteLabel',
+        'SupplierNoteBody',
+        'SupplierNoteLinkLabel',
+        'SupplierNoteLinkURL',
+        'StepsEyebrow',
+        'StepsTitle',
+        'StepsIntro',
+        'CtaEyebrow',
+        'CtaTitle',
+        'CtaText',
+        'CtaButtonLabel',
+        'CtaButtonURL',
+        'CtaEmail',
+        'CtaPhone',
+    ];
+
+    /**
+     * Scalar LegalPage fields managed by legal.json. "Content" is inherited
+     * from SiteTree and holds the document body.
+     */
+    private const LEGAL_FIELDS = [
+        'Title',
+        'MenuTitle',
+        'MetaTitle',
+        'MetaDescription',
+        'HeroSection',
+        'HeroEyebrow',
+        'HeroTitle',
+        'HeroIntro',
+        'LastUpdated',
+        'Content',
+    ];
+
+    /**
      * Images already imported during this run, keyed by seed path.
      *
      * @var array<string, Image>
@@ -185,7 +393,9 @@ class SeedCroixContentTask extends BuildTask
         try {
             $seed = $this->loadSeedFiles();
 
-            foreach (['settings', 'home', 'projects'] as $required) {
+            foreach (
+                ['settings', 'home', 'work', 'projects', 'services', 'studio', 'team', 'contact', 'legal'] as $required
+            ) {
                 if (!array_key_exists($required, $seed)) {
                     throw new RuntimeException(sprintf(
                         'Required seed file %s/%s.json is missing.',
@@ -206,9 +416,35 @@ class SeedCroixContentTask extends BuildTask
             $created += $homeCreated;
             $updated += $homeUpdated;
 
-            [$projectCreated, $projectUpdated] = $this->seedProjects($seed['projects'], $output);
+            [$workCreated, $workUpdated, $workPage] = $this->seedWork($seed['work'], $output);
+            $created += $workCreated;
+            $updated += $workUpdated;
+
+            // Projects live under the work page; the work page must exist first.
+            [$projectCreated, $projectUpdated] = $this->seedProjects($seed['projects'], $workPage, $output);
             $created += $projectCreated;
             $updated += $projectUpdated;
+
+            [$servicesCreated, $servicesUpdated] = $this->seedServices($seed['services'], $output);
+            $created += $servicesCreated;
+            $updated += $servicesUpdated;
+
+            [$studioCreated, $studioUpdated, $studioPage] = $this->seedStudio($seed['studio'], $output);
+            $created += $studioCreated;
+            $updated += $studioUpdated;
+
+            // Team profiles live under the studio page.
+            [$teamCreated, $teamUpdated] = $this->seedTeam($seed['team'], $studioPage, $output);
+            $created += $teamCreated;
+            $updated += $teamUpdated;
+
+            [$contactCreated, $contactUpdated] = $this->seedContact($seed['contact'], $output);
+            $created += $contactCreated;
+            $updated += $contactUpdated;
+
+            [$legalCreated, $legalUpdated] = $this->seedLegal($seed['legal'], $output);
+            $created += $legalCreated;
+            $updated += $legalUpdated;
 
             $output->writeln('');
             $output->writeln(sprintf('<info>Seed complete: %d created, %d updated.</info>', $created, $updated));
@@ -481,9 +717,12 @@ class SeedCroixContentTask extends BuildTask
     /**
      * Seed the project case studies and their galleries from projects.json.
      *
+     * Projects live underneath the work page; existing root-level projects are
+     * re-parented in place so their URL segments and IDs stay stable.
+     *
      * @return array{0: int, 1: int} [created, updated]
      */
-    private function seedProjects(array $projects, PolyOutput $output): array
+    private function seedProjects(array $projects, WorkPage $workPage, PolyOutput $output): array
     {
         $output->writeln('Seeding <info>projects.json</info>');
 
@@ -513,10 +752,14 @@ class SeedCroixContentTask extends BuildTask
             if ($pageIsNew) {
                 $page = ProjectPage::create();
                 $page->URLSegment = $urlSegment;
-                $page->ParentID = 0;
             }
 
             $changed = $this->applyFields($page, $data, self::PROJECT_FIELDS);
+
+            if ((int) $page->ParentID !== (int) $workPage->ID) {
+                $page->ParentID = $workPage->ID;
+                $changed++;
+            }
 
             foreach (['HeroImage', 'OGImage'] as $field) {
                 $path = (string) ($data[$field] ?? '');
@@ -575,6 +818,427 @@ class SeedCroixContentTask extends BuildTask
         ));
 
         return [$created, $updated];
+    }
+
+    /**
+     * Seed the work index page and its hero statistics.
+     *
+     * @return array{0: int, 1: int, 2: WorkPage}
+     */
+    private function seedWork(array $data, PolyOutput $output): array
+    {
+        $output->writeln('Seeding <info>work.json</info>');
+
+        [$created, $updated, $page] = $this->seedPage(
+            WorkPage::class,
+            'WorkPage',
+            (string) ($data['URLSegment'] ?? 'work'),
+            0,
+            $data,
+            self::WORK_FIELDS,
+            ['OGImage'],
+            [
+                [
+                    'relation' => 'HeroStats',
+                    'class' => StatItem::class,
+                    'owner' => 'WorkPage',
+                    'fields' => ['Value', 'Label', 'Note', 'SortOrder'],
+                    'images' => [],
+                    'label' => 'HeroStats',
+                ],
+            ],
+            $output
+        );
+
+        if (!$page instanceof WorkPage) {
+            throw new RuntimeException('Seeded work page is not a WorkPage.');
+        }
+
+        return [$created, $updated, $page];
+    }
+
+    /**
+     * Seed the services page and its owned records from services.json.
+     *
+     * @return array{0: int, 1: int} [created, updated]
+     */
+    private function seedServices(array $data, PolyOutput $output): array
+    {
+        $output->writeln('Seeding <info>services.json</info>');
+
+        [$created, $updated] = $this->seedPage(
+            ServicesPage::class,
+            'ServicesPage',
+            (string) ($data['URLSegment'] ?? 'services'),
+            0,
+            $data,
+            self::SERVICES_FIELDS,
+            ['OGImage'],
+            [
+                [
+                    'relation' => 'Audiences',
+                    'class' => Audience::class,
+                    'owner' => 'ServicesPage',
+                    'fields' => ['Label', 'Title', 'Intro', 'Points', 'Outcome', 'SortOrder'],
+                    'images' => [],
+                    'label' => 'Audiences',
+                ],
+                [
+                    'relation' => 'ServicePackages',
+                    'class' => ServicePackage::class,
+                    'owner' => 'ServicesPage',
+                    'fields' => [
+                        'Number',
+                        'Name',
+                        'ShortName',
+                        'Tagline',
+                        'BestFor',
+                        'Includes',
+                        'AddOns',
+                        'Featured',
+                        'SortOrder',
+                    ],
+                    'images' => [],
+                    'label' => 'ServicePackages',
+                ],
+                [
+                    'relation' => 'ServicePhases',
+                    'class' => ServicePhase::class,
+                    'owner' => 'ServicesPage',
+                    'fields' => ['Number', 'Title', 'Receive', 'Helps', 'SortOrder'],
+                    'images' => [],
+                    'label' => 'ServicePhases',
+                ],
+            ],
+            $output
+        );
+
+        return [$created, $updated];
+    }
+
+    /**
+     * Seed the studio page and its owned records from studio.json.
+     *
+     * @return array{0: int, 1: int, 2: StudioPage}
+     */
+    private function seedStudio(array $data, PolyOutput $output): array
+    {
+        $output->writeln('Seeding <info>studio.json</info>');
+
+        [$created, $updated, $page] = $this->seedPage(
+            StudioPage::class,
+            'StudioPage',
+            (string) ($data['URLSegment'] ?? 'studio'),
+            0,
+            $data,
+            self::STUDIO_FIELDS,
+            ['WhoImage', 'OGImage'],
+            [
+                [
+                    'relation' => 'TimelineItems',
+                    'class' => TimelineItem::class,
+                    'owner' => 'StudioPage',
+                    'fields' => ['Label', 'Title', 'Body', 'SortOrder'],
+                    'images' => [],
+                    'label' => 'TimelineItems',
+                ],
+                [
+                    'relation' => 'ModelCards',
+                    'class' => ModelCard::class,
+                    'owner' => 'StudioPage',
+                    'fields' => ['Label', 'Meta', 'Title', 'Body', 'Points', 'SortOrder'],
+                    'images' => [],
+                    'label' => 'ModelCards',
+                ],
+                [
+                    'relation' => 'Principles',
+                    'class' => Principle::class,
+                    'owner' => 'StudioPage',
+                    'fields' => ['Number', 'Title', 'Body', 'SortOrder'],
+                    'images' => [],
+                    'label' => 'Principles',
+                ],
+            ],
+            $output
+        );
+
+        if (!$page instanceof StudioPage) {
+            throw new RuntimeException('Seeded studio page is not a StudioPage.');
+        }
+
+        return [$created, $updated, $page];
+    }
+
+    /**
+     * Seed the team page and its owned records from team.json.
+     *
+     * Team profiles live underneath the studio page.
+     *
+     * @return array{0: int, 1: int} [created, updated]
+     */
+    private function seedTeam(array $data, StudioPage $studioPage, PolyOutput $output): array
+    {
+        $output->writeln('Seeding <info>team.json</info>');
+
+        [$created, $updated] = $this->seedPage(
+            TeamPage::class,
+            'TeamPage',
+            (string) ($data['URLSegment'] ?? 'team'),
+            (int) $studioPage->ID,
+            $data,
+            self::TEAM_FIELDS,
+            ['OGImage'],
+            [
+                [
+                    'relation' => 'TeamMembers',
+                    'class' => TeamMember::class,
+                    'owner' => 'TeamPage',
+                    'fields' => [
+                        'Name',
+                        'ShortName',
+                        'Role',
+                        'Location',
+                        'Partner',
+                        'Bio',
+                        'Focus',
+                        'Projects',
+                        'SortOrder',
+                    ],
+                    'images' => ['Portrait'],
+                    'label' => 'TeamMembers',
+                ],
+                [
+                    'relation' => 'BenchGroups',
+                    'class' => BenchGroup::class,
+                    'owner' => 'TeamPage',
+                    'fields' => ['Title', 'Body', 'SortOrder'],
+                    'images' => [],
+                    'label' => 'BenchGroups',
+                ],
+            ],
+            $output
+        );
+
+        return [$created, $updated];
+    }
+
+    /**
+     * Seed the contact page and its owned records from contact.json.
+     *
+     * @return array{0: int, 1: int} [created, updated]
+     */
+    private function seedContact(array $data, PolyOutput $output): array
+    {
+        $output->writeln('Seeding <info>contact.json</info>');
+
+        [$created, $updated] = $this->seedPage(
+            ContactPage::class,
+            'ContactPage',
+            (string) ($data['URLSegment'] ?? 'contact'),
+            0,
+            $data,
+            self::CONTACT_FIELDS,
+            ['OGImage'],
+            [
+                [
+                    'relation' => 'ContactSteps',
+                    'class' => ContactStep::class,
+                    'owner' => 'ContactPage',
+                    'fields' => ['Number', 'Title', 'Body', 'SortOrder'],
+                    'images' => [],
+                    'label' => 'ContactSteps',
+                ],
+            ],
+            $output
+        );
+
+        return [$created, $updated];
+    }
+
+    /**
+     * Seed the legal document pages from legal.json.
+     *
+     * @param array<int, mixed> $pages
+     * @return array{0: int, 1: int} [created, updated]
+     */
+    private function seedLegal(array $pages, PolyOutput $output): array
+    {
+        $output->writeln('Seeding <info>legal.json</info>');
+
+        if (!array_is_list($pages)) {
+            throw new RuntimeException('legal.json must contain a list of legal pages.');
+        }
+
+        $created = 0;
+        $updated = 0;
+
+        foreach ($pages as $index => $data) {
+            if (!is_array($data)) {
+                throw new RuntimeException(sprintf('legal.json[%d] must be an object.', $index));
+            }
+
+            $urlSegment = (string) ($data['URLSegment'] ?? '');
+
+            if ($urlSegment === '') {
+                throw new RuntimeException(sprintf('legal.json[%d] requires a "URLSegment".', $index));
+            }
+
+            /** @var LegalPage|null $page */
+            $page = LegalPage::get()->filter('URLSegment', $urlSegment)->first();
+            $pageIsNew = !$page;
+
+            if ($pageIsNew) {
+                $page = LegalPage::create();
+                $page->URLSegment = $urlSegment;
+                $page->ParentID = 0;
+            }
+
+            $changed = $this->applyFields($page, $data, self::LEGAL_FIELDS);
+
+            foreach (['OGImage'] as $field) {
+                $path = (string) ($data[$field] ?? '');
+
+                if ($path === '') {
+                    continue;
+                }
+
+                $image = $this->seedImage($path);
+
+                if ((int) $page->{$field . 'ID'} !== (int) $image->ID) {
+                    $page->{$field . 'ID'} = $image->ID;
+                    $changed++;
+                }
+            }
+
+            if ($pageIsNew || $changed > 0) {
+                $page->write();
+            }
+
+            $this->publishPage($page);
+
+            if ($pageIsNew) {
+                $created++;
+            } elseif ($changed > 0) {
+                $updated++;
+            }
+
+            $output->writeln(sprintf(
+                '  LegalPage "%s": %s',
+                $page->Title,
+                $pageIsNew ? 'created' : ($changed > 0 ? 'updated' : 'unchanged')
+            ));
+        }
+
+        $output->writeln(sprintf(
+            '  LegalPages: %d published (%d total)',
+            Versioned::get_by_stage(LegalPage::class, Versioned::LIVE)->count(),
+            LegalPage::get()->count()
+        ));
+
+        return [$created, $updated];
+    }
+
+    /**
+     * Upsert a singleton page and its owned repeaters.
+     *
+     * @param class-string<SiteTree> $pageClass
+     * @param array<int, string> $fields
+     * @param array<int, string> $imageFields
+     * @param array<int, array{
+     *     relation: string,
+     *     class: class-string<DataObject>,
+     *     owner: string,
+     *     fields: array<int, string>,
+     *     images: array<int, string>,
+     *     label: string
+     * }> $repeaters
+     * @return array{0: int, 1: int, 2: SiteTree} [created, updated, page]
+     */
+    private function seedPage(
+        string $pageClass,
+        string $label,
+        string $urlSegment,
+        int $parentID,
+        array $data,
+        array $fields,
+        array $imageFields,
+        array $repeaters,
+        PolyOutput $output
+    ): array {
+        /** @var SiteTree|null $page */
+        $page = $pageClass::get()->first();
+        $pageIsNew = !$page;
+
+        if ($pageIsNew) {
+            $page = $pageClass::create();
+            $page->URLSegment = $urlSegment;
+            $page->ParentID = $parentID;
+        }
+
+        $changed = $this->applyFields($page, $data, $fields);
+
+        if (!$pageIsNew && (int) $page->ParentID !== $parentID) {
+            $page->ParentID = $parentID;
+            $changed++;
+        }
+
+        foreach ($imageFields as $field) {
+            $path = (string) ($data[$field] ?? '');
+
+            if ($path === '') {
+                continue;
+            }
+
+            $image = $this->seedImage($path);
+
+            if ((int) $page->{$field . 'ID'} !== (int) $image->ID) {
+                $page->{$field . 'ID'} = $image->ID;
+                $changed++;
+            }
+        }
+
+        if ($pageIsNew || $changed > 0) {
+            $page->write();
+        }
+
+        $created = $pageIsNew ? 1 : 0;
+        $updated = !$pageIsNew && $changed > 0 ? 1 : 0;
+        $repeatersNeedPublish = false;
+
+        foreach ($repeaters as $repeater) {
+            [$repeaterCreated, $repeaterUpdated, $needsPublish] = $this->seedRepeater(
+                $repeater['class'],
+                $repeater['owner'],
+                (int) $page->ID,
+                $data[$repeater['relation']] ?? [],
+                $repeater['fields'],
+                $repeater['images'],
+                $repeater['label']
+            );
+
+            $created += $repeaterCreated;
+            $updated += $repeaterUpdated;
+            $repeatersNeedPublish = $repeatersNeedPublish || $needsPublish;
+
+            $ownerColumn = $repeater['owner'] . 'ID';
+            $output->writeln(sprintf(
+                '  %s: %d created, %d updated (%d total)',
+                $repeater['label'],
+                $repeaterCreated,
+                $repeaterUpdated,
+                $repeater['class']::get()->filter($ownerColumn, $page->ID)->count()
+            ));
+        }
+
+        $this->publishPage($page, $repeatersNeedPublish);
+
+        $output->writeln(sprintf(
+            '  %s: %s',
+            $label,
+            $pageIsNew ? 'created' : ($changed > 0 ? 'updated' : 'unchanged')
+        ));
+
+        return [$created, $updated, $page];
     }
 
     /**

@@ -1,0 +1,126 @@
+{
+  "Title": "Studio",
+  "MenuTitle": "Studio",
+  "URLSegment": "studio",
+  "MetaTitle": "Studio — CROIX",
+  "MetaDescription": "CROIX Lighting Design Studio — Milanese design leadership and Manila engineering for architectural lighting, photometric verification, and control systems.",
+  "HeroSection": "Studio",
+  "HeroEyebrow": "The practice / Manila · Milan",
+  "HeroTitle": "A practice built around light.",
+  "HeroIntro": "CROIX is a turnkey lighting design and engineering studio. Milanese design leadership, Manila technical delivery, and one accountable team from first sketch to opening night.",
+  "WhoEyebrow": "01 / Who we are",
+  "WhoTitle": "The last five percent.",
+  "WhoLead": "You can spend months planning a building and sourcing stone, timber, and fabrics. The final appearance and comfort of that space still depend on how it is lit.",
+  "WhoParagraphs": "Lighting determines how a room functions and looks the moment someone walks through the door. It is the difference between a hotel lobby that feels welcome, an office where people can work all day without eye strain, and a building exterior that remains safe and visible at night.\nCROIX, together with our Italian sister studio LUMEA Collective, provides complete turnkey lighting and control solutions from initial concept to final installation. We combine architectural lighting design from Milan with illumination and control systems engineering in Metro Manila.\nWe partner with property developers, architects, interior designers, electrical contractors, engineers, and lighting suppliers around the world. Indoor light should be as comfortable as natural daylight; outdoor light should guide people safely without wasting electricity or polluting the night sky.",
+  "WhoImage": "gallery-stair.jpg",
+  "WhoImageAlt": "Daylight falling through a quiet concrete stair",
+  "WhoImageCaptionLeft": "Practice study",
+  "WhoImageCaptionRight": "Manila / Milan",
+  "MissionLabel": "Mission",
+  "MissionTitle": "Comfortable inside. Safe outside. On time and on budget.",
+  "MissionBody": "To deliver complete turnkey lighting design, photometric engineering, and control system solutions that make indoor spaces comfortable for occupants, keep outdoor environments safe from glare and light pollution, and help construction teams complete projects on time and within budget.",
+  "VisionLabel": "Vision",
+  "VisionTitle": "The trusted lighting partner across borders.",
+  "VisionBody": "To be the trusted global lighting and engineering partner for property developers, architects, contractors, and lighting suppliers, setting the practical standard for built environments where architectural materials, electrical systems, and human visual comfort work together reliably.",
+  "TimelineEyebrow": "02 / Origin",
+  "TimelineTitle": "Light, nature, and the spaces we share.",
+  "TimelineIntro": "The studio grew out of visualisation, luminaire manufacturing, field research, and a Milan–Manila partnership. The through-line is the same: light has to work for the people in the room and for the sky outside it.",
+  "TimelineItems": [
+    {
+      "SeedKey": "visualisation",
+      "Label": "01 / Visualisation",
+      "Title": "Rooms that only worked when the light was right",
+      "Body": "While studying architecture at the University of Santo Tomas, Jonathan “Balong” Dela Cruz spent thousands of hours producing commissioned 3D architectural visualisations. High-end furniture and textured finishes only succeeded when the lighting was accurately placed — the observation that led him to specialise in illumination design."
+    },
+    {
+      "SeedKey": "light-plan",
+      "Label": "02 / Light Plan",
+      "Title": "A studio apprenticeship, and a shared standard",
+      "Body": "After working with several architecture firms, Jonathan joined Light Plan, Inc., a pioneering lighting design studio at the time, and invited his former colleague Charmaine “Ming” Javier-Fornarelli to the studio. Together they contributed to the 2011 and 2016 Philippine Lighting Conferences."
+    },
+    {
+      "SeedKey": "manufacturing",
+      "Label": "03 / Manufacturing",
+      "Title": "Learning how fixtures are actually built",
+      "Body": "Jonathan moved into luminaire production and lamp distribution to understand how fixtures are engineered, sourced, and installed. That experience now informs the studio’s optical reviews, value engineering, and independent procurement policy."
+    },
+    {
+      "SeedKey": "field-research",
+      "Label": "04 / Field research",
+      "Title": "The cost of over-lighting",
+      "Body": "As early LED technology spread, lower electricity consumption led owners to over-light spaces with harsh, glaring fixtures. Jonathan documented the effects — indoor eye strain and outdoor light pollution — across the Sierra Madre mountains, the firefly habitats of Iwahig in Palawan, and pawikan conservation sites in La Union with CURMA. During the COVID-19 pandemic, he also documented how poorly specified household LEDs caused daily eye fatigue, headaches, and migraines."
+    },
+    {
+      "SeedKey": "milan",
+      "Label": "05 / Milan",
+      "Title": "European design leadership",
+      "Body": "Charmaine became a licensed architect, practised with C.T. Onglao Architects and developer VConsunji, then moved to Italy to earn her Master’s Degree in Lighting Design and LED Technology at Politecnico di Milano. She practised in Milan with studios including Voltaire Light Design before founding LUMEA Collective."
+    },
+    {
+      "SeedKey": "one-practice",
+      "Label": "06 / One practice",
+      "Title": "Milan and Manila, in the same drawing set",
+      "Body": "As LUMEA’s European practice grew, Charmaine needed a dedicated engineering team in the Philippines. Jonathan was building CROIX in Metro Manila around the same time. The two practices now operate as one delivery team: Milanese design direction, Manila engineering, and on-site commissioning across time zones."
+    }
+  ],
+  "ModelEyebrow": "03 / The model",
+  "ModelTitleLine1": "Milan draws.",
+  "ModelTitleLine2": "Manila resolves.",
+  "ModelIntro": "One practice, two centres of gravity. The design direction sits close to the European architecture and hospitality market; the engineering hub sits close to the drawings, contractors, and site conditions where the work is built.",
+  "ModelCards": [
+    {
+      "SeedKey": "milan",
+      "Label": "Milan / LUMEA Collective",
+      "Meta": "Design",
+      "Title": "Creative direction",
+      "Body": "Principal Lighting Designer Ar. Charmaine “Ming” Javier-Fornarelli leads the design division from Milan. A Politecnico di Milano graduate and licensed architect, she sets the creative and technical standard across heritage landmarks, corporate headquarters, and luxury hospitality — often alongside European studios including Voltaire Light Design, In-visible lab, and Sergio Boccia Lighting Design.",
+      "Points": "Concept, daylighting, and atmosphere\nHeritage and hospitality design review\nEuropean studio collaboration\nBrand-neutral fixture direction"
+    },
+    {
+      "SeedKey": "manila",
+      "Label": "Manila / Engineering",
+      "Meta": "Delivery",
+      "Title": "Technical execution",
+      "Body": "The Metro Manila hub turns the design into buildable documentation: DIALux evo verification, AutoCAD and Revit layouts, control architecture, load schedules, procurement support, and on-site commissioning. Electrical engineers trained in government plan review close the loop between design intent and inspection.",
+      "Points": "Photometrics and false-colour verification\nRCP, SLD, cable schedules, load computations\nControls integration and programming\nNighttime aiming, lux verification, handover"
+    }
+  ],
+  "PrinciplesEyebrow": "04 / Principles",
+  "PrinciplesTitle": "How we make decisions.",
+  "PrinciplesIntro": "These are the constraints we bring to every project — before the fixture schedule, before the renders, and before the budget conversation.",
+  "Principles": [
+    {
+      "SeedKey": "human-comfort",
+      "Number": "01",
+      "Title": "Human comfort first",
+      "Body": "Glare, colour rendering, and vertical illuminance are treated as design constraints, not finishing touches. A room should feel comfortable after an hour, not just photogenic for a minute."
+    },
+    {
+      "SeedKey": "night-sky",
+      "Number": "02",
+      "Title": "Protect the night sky",
+      "Body": "Outdoor light is shielded, aimed, and dimmed so it lands on people and surfaces rather than drifting upward. DarkSky principles are part of the brief, not an afterthought."
+    },
+    {
+      "SeedKey": "brand-neutral",
+      "Number": "03",
+      "Title": "Stay brand-neutral",
+      "Body": "CROIX does not manufacture or sell fixtures. Schedules, Bills of Quantities, and value-engineering reviews are written without a product allegiance — so the specification is defensible."
+    },
+    {
+      "SeedKey": "prove-it",
+      "Number": "04",
+      "Title": "Prove it",
+      "Body": "DIALux evo calculations, false-colour illuminance maps, UGR reports, load schedules, and code paths leave the studio with the design. The numbers are part of the deliverable."
+    }
+  ],
+  "StandardsLabel": "Codes & standards",
+  "Standards": "IES\nASHRAE 90.1\nLEED\nNECB\nAS/NZS 1680\nAS/NZS 1158\nAS/NZS 2293\nAS/NZS 60598\nAS/NZS 62386\nEN 12464-1\nCIE\nPEC\nWELL\nDarkSky",
+  "CtaEyebrow": "Next",
+  "CtaTitle": "Bring us the drawings.",
+  "CtaText": "Tell us where the project is, what stage it is at, and which decisions are still open. We will come back with a clear scope and fee proposal.",
+  "CtaButtonLabel": "Start a project",
+  "CtaButtonURL": "/contact",
+  "CtaEmail": "info@croixlighting.com.ph",
+  "CtaPhone": "+63 969 222 8111"
+}

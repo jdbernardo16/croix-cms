@@ -1,0 +1,148 @@
+{
+  "Title": "Services",
+  "MenuTitle": "Services",
+  "URLSegment": "services",
+  "MetaTitle": "Services — CROIX",
+  "MetaDescription": "Turnkey lighting design, DIALux verification, control architecture, procurement, and commissioning — three packages for developers, architects, contractors, and suppliers.",
+  "HeroSection": "Services",
+  "HeroEyebrow": "Turnkey lighting & control",
+  "HeroTitle": "One team from first sketch to opening night.",
+  "HeroIntro": "Design, photometric verification, control architecture, procurement, and commissioning — held by one accountable team instead of four separate vendors.",
+  "HeroStatOneValue": "03",
+  "HeroStatOneLabel": "Service packages",
+  "HeroStatTwoValue": "05",
+  "HeroStatTwoLabel": "Delivery phases",
+  "ProblemEyebrow": "01 / The problem",
+  "ProblemTitle": "Lighting fails between the trades.",
+  "ProblemBody": "On most construction projects, lighting is split across separate vendors. An architect or interior designer selects the concept, an electrical engineer calculates the power loads, a supplier sells the fixtures, and a contractor installs the wiring. No single team owns the whole sequence.",
+  "ProblemBullets": "Unverified fixture substitutions\nDimming protocols that do not communicate\nFailed local building inspections\nExpensive electrical rework on site",
+  "AudiencesEyebrow": "02 / Who it is for",
+  "AudiencesTitle": "Four audiences. One standard.",
+  "AudiencesIntro": "The technical, financial, and scheduling problems look different from each side of the table. Select your role to see the part of the service that matters most.",
+  "Audiences": [
+    {
+      "SeedKey": "developers",
+      "Label": "Owners & developers",
+      "Title": "Prevent budget overruns and rework.",
+      "Intro": "Property owners often overpay for lighting because suppliers push expensive fixtures or specify more lights than the space requires. Poorly planned lighting also raises monthly electricity bills and causes construction delays when ceilings have to be opened up.",
+      "Points": "Test the space in 3D DIALux evo before a single fixture is purchased.\nConfirm brightness levels and compliance with local energy and safety rules.\nGet an unbiased Bill of Quantities and value-engineering estimates.\nReduce over-lighting, equipment cost, and on-site change orders.",
+      "Outcome": "A lighting package that is specified once, priced honestly, and built without rework."
+    },
+    {
+      "SeedKey": "architects",
+      "Label": "Architects & interior designers",
+      "Title": "Protect design intent and material accuracy.",
+      "Intro": "You spend months selecting stone, wood, and fabrics. Poorly aimed lights or inaccurate colour rendering make those materials look flat and distorted, while standard electrical layouts clutter ceilings with unnecessary fixtures and glare.",
+      "Points": "Exact beam angles, colour temperatures, and optical shielding.\nCustom millwork lighting details drawn inside AutoCAD and Revit.\nCoordination with the Milan sister studio, LUMEA Collective.\nCeilings kept clean, with glare controlled before construction.",
+      "Outcome": "The finished building looks and functions the way it was designed — without extra drafting work."
+    },
+    {
+      "SeedKey": "contractors",
+      "Label": "Electrical contractors",
+      "Title": "Eliminate installation delays and control failures.",
+      "Intro": "Contractors lose time and profit on site when lighting drawings lack technical detail or when control systems are incompatible with the installed fixtures.",
+      "Points": "Reflected Ceiling Plans, Single-Line Diagrams, cable schedules, and load computations.\nControl architecture across Lutron, Crestron, Dynalite, DALI-2, DMX512, 0–10V, and BACnet/IP.\nOn-site fixture aiming, keypad programming, and lux verification at completion.\nAs-built drawings and maintenance guides for a smooth handover.",
+      "Outcome": "A coordinated installation, a working control system, and fewer site callbacks."
+    },
+    {
+      "SeedKey": "suppliers",
+      "Label": "Suppliers & manufacturers",
+      "Title": "Win bids and pass compliance.",
+      "Intro": "Suppliers and contractors lose competitive tenders or face rejected submittals when they lack verified photometric data to prove their proposed fixtures meet the specification.",
+      "Points": "Fast DIALux evo photometric calculations and false-colour illuminance maps.\nGlare compliance reports (UGR < 19) and fixture quantity checks.\nCode verification for North American, European, Australian, New Zealand, and Asian projects.\nValue-engineered substitution reviews with documented evidence.",
+      "Outcome": "A submittal that answers the technical questions before the reviewer asks them."
+    }
+  ],
+  "PackagesEyebrow": "03 / Packages",
+  "PackagesTitle": "Three ways to work.",
+  "PackagesIntro": "Because we pair Milanese design leadership with the Manila engineering hub, clients save 35% to 55% compared to typical consultancy rates in North America, Europe, the Middle East, and Australia.",
+  "ServicePackages": [
+    {
+      "SeedKey": "partner",
+      "Number": "01",
+      "Name": "Partner Lighting Consultant",
+      "ShortName": "Full turnkey",
+      "Tagline": "A single dedicated partner from initial concept to opening night.",
+      "BestFor": "Property developers, luxury hospitality, architects, and interior designers.",
+      "Includes": "Mood and daylighting strategy\nCustom light-integrated millwork detailing\n3D DIALux evo simulations\nComplete AutoCAD or Autodesk Revit (BIM) lighting layouts\nFull lighting control system architecture\nBrand-neutral luminaire schedules\nTender and procurement support\nFinal on-site nighttime aiming and scene programming",
+      "AddOns": "",
+      "Featured": true
+    },
+    {
+      "SeedKey": "core",
+      "Number": "02",
+      "Name": "Core Essentials",
+      "ShortName": "Core + add-ons",
+      "Tagline": "Glare-free design and accurate specifications, with lean upfront fees.",
+      "BestFor": "Architects, interior designers, and commercial projects.",
+      "Includes": "Essential 2D Reflected Ceiling Plan lighting layouts\nTarget brightness verification\nComplete brand-neutral luminaire specification schedule",
+      "AddOns": "Intelligent control system architecture\nFull 3D photometric renderings\nDirect Revit (BIM) integration\nCustom millwork detailing\nOn-site nighttime commissioning",
+      "Featured": false
+    },
+    {
+      "SeedKey": "verification",
+      "Number": "03",
+      "Name": "Photometric & DIALux Verification",
+      "ShortName": "Verification",
+      "Tagline": "Fast, certified calculations when the layout already exists.",
+      "BestFor": "Electrical contractors, engineers, and lighting suppliers.",
+      "Includes": "Fast-turnaround DIALux evo illuminance maps\nGlare compliance reports (UGR < 19)\nEnergy code verification\nFixture quantity checks",
+      "AddOns": "",
+      "Featured": false
+    }
+  ],
+  "VolumeLabel": "Volume & master-plan tier",
+  "VolumeBody": "For large-scale master plans, public railways, roadways, and repetitive hospitality or residential units exceeding 5,000 m², we apply volume-rate reductions to maximise the project savings.",
+  "VolumeValue": "5,000 m²+",
+  "PhasesEyebrow": "04 / Deliverables",
+  "PhasesTitle": "What leaves the studio.",
+  "PhasesIntro": "Every phase produces something the next trade can build from. The numbers, drawings, and schedules are part of the design — not an appendix assembled after the fact.",
+  "ServicePhases": [
+    {
+      "SeedKey": "concept",
+      "Number": "01",
+      "Title": "Concept & simulation",
+      "Receive": "3D photometric renders, false-colour illuminance maps, and glare compliance reports (UGR < 19) in DIALux evo.",
+      "Helps": "Gives you and your client confidence — and a clear code path — before construction starts."
+    },
+    {
+      "SeedKey": "plans",
+      "Number": "02",
+      "Title": "Detailed plans",
+      "Receive": "Reflected ceiling plans, fixture placement and aiming maps, beam angles, colour temperature schedules, and custom millwork details in AutoCAD and Revit.",
+      "Helps": "Makes stone, wood, and fabrics look rich and vibrant while keeping ceilings clean and glare-free."
+    },
+    {
+      "SeedKey": "controls",
+      "Number": "03",
+      "Title": "Control architecture",
+      "Receive": "Control zoning layouts, Single-Line Diagrams, cable schedules, load computations, and system architecture for Lutron, Crestron, Dynalite, DALI-2, DMX512, 0–10V, and BACnet/IP.",
+      "Helps": "Turns complex multi-scene lighting into a reliable system managed from simple wall keypads."
+    },
+    {
+      "SeedKey": "procurement",
+      "Number": "04",
+      "Title": "Procurement support",
+      "Receive": "Brand-neutral fixture schedules, exact Bill of Quantities, value-engineering cost estimates, and vetted spec sheets checked for thermal and IP ratings.",
+      "Helps": "Protects the budget by making sure the right lights are ordered the first time, without waste or delays."
+    },
+    {
+      "SeedKey": "commissioning",
+      "Number": "05",
+      "Title": "Commissioning & handover",
+      "Receive": "On-site nighttime light aiming, mood button programming, lux meter verification, as-built drawings, and easy operation and maintenance replacement guides.",
+      "Helps": "Guarantees a flawless opening night and keeps long-term upkeep simple and affordable."
+    }
+  ],
+  "PlatformsLabel": "Controls platforms",
+  "Platforms": "Lutron\nCrestron\nPhilips Dynalite\nDALI-2\nDMX512\n0–10V\nBACnet/IP",
+  "StandardsLabel": "Codes & standards",
+  "Standards": "IES\nASHRAE 90.1\nLEED\nNECB\nAS/NZS 1680\nAS/NZS 1158\nAS/NZS 2293\nAS/NZS 60598\nAS/NZS 62386\nEN 12464-1\nCIE\nPEC\nWELL\nDarkSky",
+  "CtaEyebrow": "Scope",
+  "CtaTitle": "Tell us what stage you are at.",
+  "CtaText": "Concept, tender, construction, or a fixture list that needs verifying — send the drawings and we will recommend the right package.",
+  "CtaButtonLabel": "Start a project",
+  "CtaButtonURL": "/contact",
+  "CtaEmail": "info@croixlighting.com.ph",
+  "CtaPhone": "+63 969 222 8111"
+}

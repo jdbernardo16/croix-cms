@@ -1,0 +1,42 @@
+{
+  "Title": "Work",
+  "MenuTitle": "Work",
+  "URLSegment": "work",
+  "MetaTitle": "Work — CROIX",
+  "MetaDescription": "Selected CROIX projects across heritage, hospitality, transport, workplace, and retail — in the Philippines, Italy, Saudi Arabia, and South Korea.",
+  "HeroSection": "Work",
+  "HeroEyebrow": "Selected work / 08 projects",
+  "HeroTitle": "Light, in the field.",
+  "HeroIntro": "Heritage landmarks, luxury resorts, public transport, workplaces, and retail — often alongside Voltaire Light Design, In-visible lab, and Sergio Boccia Lighting Design.",
+  "HeroStats": [
+    {
+      "SeedKey": "projects",
+      "Value": "08",
+      "Label": "Projects"
+    },
+    {
+      "SeedKey": "countries",
+      "Value": "04",
+      "Label": "Countries"
+    },
+    {
+      "SeedKey": "sectors",
+      "Value": "05",
+      "Label": "Sectors"
+    },
+    {
+      "SeedKey": "studios",
+      "Value": "02",
+      "Label": "Studios, one team"
+    }
+  ],
+  "NoteLabel": "A note on imagery",
+  "NoteBody": "Where project photography is still being cleared, the project is presented as a typographic light study. The work and the scope are real; the image is pending. CCP and NSCR include CROIX documentation and DIALux verification plates.",
+  "CtaEyebrow": "Next project",
+  "CtaTitle": "Add your building to the set.",
+  "CtaText": "Send the drawings, the stage, and the decisions still open. We will recommend a scope and a fee.",
+  "CtaButtonLabel": "Start a project",
+  "CtaButtonURL": "/contact",
+  "CtaEmail": "info@croixlighting.com.ph",
+  "CtaPhone": "+63 969 222 8111"
+}

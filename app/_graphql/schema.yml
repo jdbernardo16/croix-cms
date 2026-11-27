@@ -222,6 +222,292 @@ models:
       OGImage:
         resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
 
+  App\PageTypes\WorkPage:
+    fields:
+      ID: true
+      Title: true
+      MenuTitle: true
+      URLSegment: true
+      MetaTitle: true
+      MetaDescription: true
+      HeroSection: true
+      HeroEyebrow: true
+      HeroTitle: true
+      HeroIntro: true
+      HeroStats:
+        plugins: *nestedList
+        fields:
+          Value: true
+          Label: true
+          Note: true
+          SortOrder: true
+      NoteLabel: true
+      NoteBody: true
+      CtaEyebrow: true
+      CtaTitle: true
+      CtaText: true
+      CtaButtonLabel: true
+      CtaButtonURL: true
+      CtaEmail: true
+      CtaPhone: true
+      OGImage:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+
+  App\PageTypes\ServicesPage:
+    fields:
+      ID: true
+      Title: true
+      MenuTitle: true
+      URLSegment: true
+      MetaTitle: true
+      MetaDescription: true
+      HeroSection: true
+      HeroEyebrow: true
+      HeroTitle: true
+      HeroIntro: true
+      HeroStatOneValue: true
+      HeroStatOneLabel: true
+      HeroStatTwoValue: true
+      HeroStatTwoLabel: true
+      ProblemEyebrow: true
+      ProblemTitle: true
+      ProblemBody: true
+      ProblemBullets: true
+      AudiencesEyebrow: true
+      AudiencesTitle: true
+      AudiencesIntro: true
+      Audiences:
+        plugins: *nestedList
+        fields:
+          Label: true
+          Title: true
+          Intro: true
+          Points: true
+          Outcome: true
+          SortOrder: true
+      PackagesEyebrow: true
+      PackagesTitle: true
+      PackagesIntro: true
+      ServicePackages:
+        plugins: *nestedList
+        fields:
+          Number: true
+          Name: true
+          ShortName: true
+          Tagline: true
+          BestFor: true
+          Includes: true
+          AddOns: true
+          Featured: true
+          SortOrder: true
+      VolumeLabel: true
+      VolumeBody: true
+      VolumeValue: true
+      PhasesEyebrow: true
+      PhasesTitle: true
+      PhasesIntro: true
+      ServicePhases:
+        plugins: *nestedList
+        fields:
+          Number: true
+          Title: true
+          Receive: true
+          Helps: true
+          SortOrder: true
+      PlatformsLabel: true
+      Platforms: true
+      StandardsLabel: true
+      Standards: true
+      CtaEyebrow: true
+      CtaTitle: true
+      CtaText: true
+      CtaButtonLabel: true
+      CtaButtonURL: true
+      CtaEmail: true
+      CtaPhone: true
+      OGImage:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+
+  App\PageTypes\StudioPage:
+    fields:
+      ID: true
+      Title: true
+      MenuTitle: true
+      URLSegment: true
+      MetaTitle: true
+      MetaDescription: true
+      HeroSection: true
+      HeroEyebrow: true
+      HeroTitle: true
+      HeroIntro: true
+      WhoEyebrow: true
+      WhoTitle: true
+      WhoLead: true
+      WhoParagraphs: true
+      WhoImage:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+      WhoImageAlt: true
+      WhoImageCaptionLeft: true
+      WhoImageCaptionRight: true
+      MissionLabel: true
+      MissionTitle: true
+      MissionBody: true
+      VisionLabel: true
+      VisionTitle: true
+      VisionBody: true
+      TimelineEyebrow: true
+      TimelineTitle: true
+      TimelineIntro: true
+      TimelineItems:
+        plugins: *nestedList
+        fields:
+          Label: true
+          Title: true
+          Body: true
+          SortOrder: true
+      ModelEyebrow: true
+      ModelTitleLine1: true
+      ModelTitleLine2: true
+      ModelIntro: true
+      ModelCards:
+        plugins: *nestedList
+        fields:
+          Label: true
+          Meta: true
+          Title: true
+          Body: true
+          Points: true
+          SortOrder: true
+      PrinciplesEyebrow: true
+      PrinciplesTitle: true
+      PrinciplesIntro: true
+      Principles:
+        plugins: *nestedList
+        fields:
+          Number: true
+          Title: true
+          Body: true
+          SortOrder: true
+      StandardsLabel: true
+      Standards: true
+      CtaEyebrow: true
+      CtaTitle: true
+      CtaText: true
+      CtaButtonLabel: true
+      CtaButtonURL: true
+      CtaEmail: true
+      CtaPhone: true
+      OGImage:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+
+  App\PageTypes\TeamPage:
+    fields:
+      ID: true
+      Title: true
+      MenuTitle: true
+      URLSegment: true
+      MetaTitle: true
+      MetaDescription: true
+      HeroSection: true
+      HeroEyebrow: true
+      HeroTitle: true
+      HeroIntro: true
+      HeroStatOneValue: true
+      HeroStatOneLabel: true
+      HeroStatTwoValue: true
+      HeroStatTwoLabel: true
+      BenchLabel: true
+      BenchIntro: true
+      TeamMembers:
+        plugins: *nestedList
+        fields:
+          Name: true
+          ShortName: true
+          Role: true
+          Location: true
+          Partner: true
+          Bio: true
+          Focus: true
+          Projects: true
+          SortOrder: true
+          Portrait:
+            resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+      WiderBenchEyebrow: true
+      WiderBenchTitle: true
+      WiderBenchIntro: true
+      BenchGroups:
+        plugins: *nestedList
+        fields:
+          Title: true
+          Body: true
+          SortOrder: true
+      CtaEyebrow: true
+      CtaTitle: true
+      CtaText: true
+      CtaButtonLabel: true
+      CtaButtonURL: true
+      CtaEmail: true
+      CtaPhone: true
+      OGImage:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+
+  App\PageTypes\ContactPage:
+    fields:
+      ID: true
+      Title: true
+      MenuTitle: true
+      URLSegment: true
+      MetaTitle: true
+      MetaDescription: true
+      HeroSection: true
+      HeroEyebrow: true
+      HeroTitle: true
+      HeroIntro: true
+      HeroStatOneValue: true
+      HeroStatOneLabel: true
+      HeroStatTwoValue: true
+      HeroStatTwoLabel: true
+      SupplierNoteLabel: true
+      SupplierNoteBody: true
+      SupplierNoteLinkLabel: true
+      SupplierNoteLinkURL: true
+      StepsEyebrow: true
+      StepsTitle: true
+      StepsIntro: true
+      ContactSteps:
+        plugins: *nestedList
+        fields:
+          Number: true
+          Title: true
+          Body: true
+          SortOrder: true
+      CtaEyebrow: true
+      CtaTitle: true
+      CtaText: true
+      CtaButtonLabel: true
+      CtaButtonURL: true
+      CtaEmail: true
+      CtaPhone: true
+      OGImage:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+
+  App\PageTypes\LegalPage:
+    fields:
+      ID: true
+      Title: true
+      MenuTitle: true
+      URLSegment: true
+      MetaTitle: true
+      MetaDescription: true
+      HeroSection: true
+      HeroEyebrow: true
+      HeroTitle: true
+      HeroIntro: true
+      LastUpdated: true
+      Content: true
+      OGImage:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+
   App\Models\DisciplineCard:
     fields:
       Number: true
@@ -254,6 +540,85 @@ models:
       Image:
         resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
 
+  App\Models\Audience:
+    fields:
+      Label: true
+      Title: true
+      Intro: true
+      Points: true
+      Outcome: true
+      SortOrder: true
+
+  App\Models\ServicePackage:
+    fields:
+      Number: true
+      Name: true
+      ShortName: true
+      Tagline: true
+      BestFor: true
+      Includes: true
+      AddOns: true
+      Featured: true
+      SortOrder: true
+
+  App\Models\ServicePhase:
+    fields:
+      Number: true
+      Title: true
+      Receive: true
+      Helps: true
+      SortOrder: true
+
+  App\Models\TimelineItem:
+    fields:
+      Label: true
+      Title: true
+      Body: true
+      SortOrder: true
+
+  App\Models\Principle:
+    fields:
+      Number: true
+      Title: true
+      Body: true
+      SortOrder: true
+
+  App\Models\ModelCard:
+    fields:
+      Label: true
+      Meta: true
+      Title: true
+      Body: true
+      Points: true
+      SortOrder: true
+
+  App\Models\BenchGroup:
+    fields:
+      Title: true
+      Body: true
+      SortOrder: true
+
+  App\Models\TeamMember:
+    fields:
+      Name: true
+      ShortName: true
+      Role: true
+      Location: true
+      Partner: true
+      Bio: true
+      Focus: true
+      Projects: true
+      SortOrder: true
+      Portrait:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+
+  App\Models\ContactStep:
+    fields:
+      Number: true
+      Title: true
+      Body: true
+      SortOrder: true
+
 queries:
   siteSettings:
     type: SiteConfig
@@ -261,6 +626,26 @@ queries:
   homePage:
     type: HomePage
     resolver: ['App\GraphQL\Resolver\PageResolver', 'resolveHomePage']
+  workPage:
+    type: WorkPage
+    resolver: ['App\GraphQL\Resolver\PageResolver', 'resolveWorkPage']
+  servicesPage:
+    type: ServicesPage
+    resolver: ['App\GraphQL\Resolver\PageResolver', 'resolveServicesPage']
+  studioPage:
+    type: StudioPage
+    resolver: ['App\GraphQL\Resolver\PageResolver', 'resolveStudioPage']
+  teamPage:
+    type: TeamPage
+    resolver: ['App\GraphQL\Resolver\PageResolver', 'resolveTeamPage']
+  contactPage:
+    type: ContactPage
+    resolver: ['App\GraphQL\Resolver\PageResolver', 'resolveContactPage']
+  legalPage:
+    type: LegalPage
+    args:
+      slug: String!
+    resolver: ['App\GraphQL\Resolver\PageResolver', 'resolveLegalPage']
   projects:
     type: '[ProjectPage!]!'
     resolver: ['App\GraphQL\Resolver\PageResolver', 'resolveProjects']

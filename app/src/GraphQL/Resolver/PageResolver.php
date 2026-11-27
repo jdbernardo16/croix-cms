@@ -2,9 +2,16 @@
 
 namespace App\GraphQL\Resolver;
 
+use App\PageTypes\ContactPage;
 use App\PageTypes\HomePage;
+use App\PageTypes\LegalPage;
 use App\PageTypes\ProjectPage;
+use App\PageTypes\ServicesPage;
+use App\PageTypes\StudioPage;
+use App\PageTypes\TeamPage;
+use App\PageTypes\WorkPage;
 use GraphQL\Type\Definition\ResolveInfo;
+use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\GraphQL\QueryHandler\UserContextProvider;
 use SilverStripe\Model\List\SS_List;
 use SilverStripe\Security\Member;
@@ -30,8 +37,100 @@ class PageResolver
         mixed $context = null,
         ?ResolveInfo $info = null
     ): ?HomePage {
-        /** @var HomePage|null $page */
-        $page = Versioned::get_by_stage(HomePage::class, Versioned::LIVE)->first();
+        $page = self::resolvePublishedSingleton(HomePage::class, $context);
+
+        return $page instanceof HomePage ? $page : null;
+    }
+
+    /**
+     * The published work index singleton.
+     */
+    public static function resolveWorkPage(
+        mixed $value = null,
+        array $args = [],
+        mixed $context = null,
+        ?ResolveInfo $info = null
+    ): ?WorkPage {
+        $page = self::resolvePublishedSingleton(WorkPage::class, $context);
+
+        return $page instanceof WorkPage ? $page : null;
+    }
+
+    /**
+     * The published services singleton.
+     */
+    public static function resolveServicesPage(
+        mixed $value = null,
+        array $args = [],
+        mixed $context = null,
+        ?ResolveInfo $info = null
+    ): ?ServicesPage {
+        $page = self::resolvePublishedSingleton(ServicesPage::class, $context);
+
+        return $page instanceof ServicesPage ? $page : null;
+    }
+
+    /**
+     * The published studio singleton.
+     */
+    public static function resolveStudioPage(
+        mixed $value = null,
+        array $args = [],
+        mixed $context = null,
+        ?ResolveInfo $info = null
+    ): ?StudioPage {
+        $page = self::resolvePublishedSingleton(StudioPage::class, $context);
+
+        return $page instanceof StudioPage ? $page : null;
+    }
+
+    /**
+     * The published team singleton.
+     */
+    public static function resolveTeamPage(
+        mixed $value = null,
+        array $args = [],
+        mixed $context = null,
+        ?ResolveInfo $info = null
+    ): ?TeamPage {
+        $page = self::resolvePublishedSingleton(TeamPage::class, $context);
+
+        return $page instanceof TeamPage ? $page : null;
+    }
+
+    /**
+     * The published contact singleton.
+     */
+    public static function resolveContactPage(
+        mixed $value = null,
+        array $args = [],
+        mixed $context = null,
+        ?ResolveInfo $info = null
+    ): ?ContactPage {
+        $page = self::resolvePublishedSingleton(ContactPage::class, $context);
+
+        return $page instanceof ContactPage ? $page : null;
+    }
+
+    /**
+     * A published legal document selected by its URL segment.
+     */
+    public static function resolveLegalPage(
+        mixed $value = null,
+        array $args = [],
+        mixed $context = null,
+        ?ResolveInfo $info = null
+    ): ?LegalPage {
+        $slug = trim((string) ($args['slug'] ?? ''));
+
+        if ($slug === '') {
+            return null;
+        }
+
+        /** @var LegalPage|null $page */
+        $page = Versioned::get_by_stage(LegalPage::class, Versioned::LIVE)
+            ->filter('URLSegment', $slug)
+            ->first();
 
         if (!$page || !$page->canView(self::getMember($context))) {
             return null;
@@ -78,6 +177,24 @@ class PageResolver
         $page = Versioned::get_by_stage(ProjectPage::class, Versioned::LIVE)
             ->filter('URLSegment', $slug)
             ->first();
+
+        if (!$page || !$page->canView(self::getMember($context))) {
+            return null;
+        }
+
+        return $page;
+    }
+
+    /**
+     * The first published page of a singleton type, when visible to the
+     * requesting member.
+     *
+     * @param class-string<SiteTree> $pageClass
+     */
+    private static function resolvePublishedSingleton(string $pageClass, mixed $context): ?SiteTree
+    {
+        /** @var SiteTree|null $page */
+        $page = Versioned::get_by_stage($pageClass, Versioned::LIVE)->first();
 
         if (!$page || !$page->canView(self::getMember($context))) {
             return null;

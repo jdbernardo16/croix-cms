@@ -3,12 +3,14 @@
 namespace App\Models;
 
 use App\PageTypes\HomePage;
+use App\PageTypes\WorkPage;
+use Page;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Security\Permission;
 use SilverStripe\Versioned\Versioned;
 
 /**
- * A single evidence statistic owned by {@see HomePage}.
+ * A single evidence statistic owned by {@see HomePage} or {@see WorkPage}.
  */
 class StatItem extends DataObject
 {
@@ -26,6 +28,7 @@ class StatItem extends DataObject
 
     private static $has_one = [
         'HomePage' => HomePage::class,
+        'WorkPage' => WorkPage::class,
     ];
 
     private static $table_name = 'App_StatItem';
@@ -47,8 +50,8 @@ class StatItem extends DataObject
     {
         $fields = parent::getCMSFields();
 
-        // The owning HomePage is assigned by the grid field relation.
-        $fields->removeByName(['HomePageID', 'SeedKey']);
+        // The owning page is assigned by the grid field relation.
+        $fields->removeByName(['HomePageID', 'WorkPageID', 'SeedKey']);
 
         return $fields;
     }
@@ -82,10 +85,14 @@ class StatItem extends DataObject
      * manage repeaters without full ADMIN rights. Unsaved records (e.g. the
      * add-new form) fall back to CMS access.
      */
-    private function getOwningPage(): ?HomePage
+    private function getOwningPage(): ?Page
     {
-        $page = $this->HomePage();
+        foreach ([$this->WorkPage(), $this->HomePage()] as $page) {
+            if ($page && $page->exists()) {
+                return $page;
+            }
+        }
 
-        return $page && $page->exists() ? $page : null;
+        return null;
     }
 }

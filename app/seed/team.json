@@ -1,0 +1,104 @@
+{
+  "Title": "Team",
+  "MenuTitle": "Team",
+  "URLSegment": "team",
+  "MetaTitle": "Team — CROIX",
+  "MetaDescription": "The CROIX leadership team: design in Milan, engineering, controls, procurement, and code compliance in Manila.",
+  "HeroSection": "Studio / Team",
+  "HeroEyebrow": "Leadership / Five disciplines",
+  "HeroTitle": "The people behind your project.",
+  "HeroIntro": "Creative leadership in Europe and deep engineering capability in Asia — giving your project well-rounded support across every time zone.",
+  "HeroStatOneValue": "05",
+  "HeroStatOneLabel": "Leadership profiles",
+  "HeroStatTwoValue": "02",
+  "HeroStatTwoLabel": "Studios, one team",
+  "BenchLabel": "The bench",
+  "BenchIntro": "CROIX is deliberately small at the top and deep in the middle. The people who win the project are the people who draw it, calculate it, specify it, and stand on site at commissioning. Partner specialists are named as partners, not folded into the studio.",
+  "TeamMembers": [
+    {
+      "SeedKey": "jonathan-dela-cruz",
+      "Name": "Jonathan “Balong” Dela Cruz",
+      "ShortName": "Jonathan Dela Cruz",
+      "Role": "President and Founder",
+      "Location": "Manila",
+      "Portrait": "team/jonathan.jpg",
+      "Partner": false,
+      "Bio": "Jonathan establishes the corporate strategy, international partnerships, global supplier networks, and business operations of CROIX. Trained in business since childhood and educated in architecture at the University of Santo Tomas, he brings executive experience in luminaire manufacturing, lamp distribution, and optical engineering.\nFrom the primary engineering hub in Metro Manila, he governs turnkey project delivery and studio production for property developers, architects, and contractors worldwide. Because the studio operates independently of fixture manufacturers, he enforces unbiased procurement policies, value-engineering standards, and equipment budget controls across every engagement.\nOutside the studio, he is an active member of the Philippine Native Tree Enthusiasts (PNTE), studying, conserving, and promoting native trees across the Philippines. His conservation research in forest and coastal ecosystems guides CROIX’s commitment to human visual comfort and the protection of the nocturnal environment.",
+      "Focus": "Strategy & partnerships\nTurnkey delivery\nUnbiased procurement\nOptical engineering"
+    },
+    {
+      "SeedKey": "charmaine-javier-fornarelli",
+      "Name": "Ar. Charmaine “Ming” Javier-Fornarelli",
+      "ShortName": "Charmaine Javier-Fornarelli",
+      "Role": "Principal Lighting Designer",
+      "Location": "Milan",
+      "Portrait": "team/charmaine.jpg",
+      "Partner": false,
+      "Bio": "Charmaine directs the global design division from Milan, serving as Principal Lighting Designer of CROIX and Founder of its Italian sister practice, LUMEA Collective. A licensed architect with a Master’s Degree in Lighting Design and LED Technology from Politecnico di Milano, she sets the studio’s creative and technical standards across historic landmarks, corporate headquarters, and luxury hospitality.\nHer portfolio includes collaborations with Voltaire Light Design on the Arena di Verona, the Benetton Group Headquarters in Treviso, and Our Habitas AlUla; with In-visible lab on Hotel Aldrovandi in Rome and the Sheraton Spa in Como; and with Sergio Boccia Lighting Design on the JW Marriott in Jeju Island.",
+      "Focus": "Design direction\nHeritage & hospitality\nLUMEA Collective\nMilan–Manila practice",
+      "Projects": "Arena di Verona\nBenetton Group HQ\nOur Habitas AlUla\nHotel Aldrovandi\nSheraton Spa Como\nJW Marriott Jeju"
+    },
+    {
+      "SeedKey": "vivian-gacad",
+      "Name": "IDr. Vivian V. Gacad, PIID",
+      "ShortName": "Vivian Gacad",
+      "Role": "Interior Designer / Procurement",
+      "Location": "Manila",
+      "Portrait": "team/vivian.jpg",
+      "Partner": true,
+      "Bio": "Vivian leads interior design, custom millwork, and turnkey fit-out execution as a partner specialist and Founder of Vivian Gacad Interior Design Services. Practicing since 2000 with a Bachelor of Arts in Interior Design from Assumption College (1997) and membership in the Philippine Institute of Interior Designers, she also owns and directs a furniture and modular cabinetry manufacturing facility employing craftsmen from Pampanga.\nHer published portfolio has been featured in Real Living Magazine, Good Housekeeping, The Philippine Star, and Studio 23’s Welcome Home, alongside exhibition spaces for the Ayala Land Sonera “Living Space” Community Project and Samsung. She has directed hospitality, institutional, commercial, and luxury residential fit-outs including Bellaroca Island Resort in Marinduque, commercial holiday installations for six Ayala Malls branches, De La Salle Dasmariñas College of Engineering and Architecture, New Hatchin Grocerant, and private residences across Metro Manila.",
+      "Focus": "Interior design\nCustom millwork\nProcurement\nTurnkey fit-out",
+      "Projects": "Bellaroca Island Resort\nAyala Malls installations\nDLSU Dasmariñas\nNew Hatchin Grocerant"
+    },
+    {
+      "SeedKey": "aldrin-fernandez",
+      "Name": "Engr. Aldrin Fernandez",
+      "ShortName": "Aldrin Fernandez",
+      "Role": "Systems Control Engineer",
+      "Location": "Manila",
+      "Portrait": "team/aldrin.jpg",
+      "Partner": false,
+      "Bio": "Aldrin directs the studio’s control systems engineering and commissioning division, bringing over 12 years of experience in architectural lighting, façade illumination, electrical engineering, and intelligent controls. He governs system architecture, integration, and on-site commissioning across Lutron, Crestron, Philips Dynalite, DALI, DMX, iLight, and Interact Pro platforms.\nHis commissioned portfolio includes the Cebu–Cordova Link Expressway (CCLEX) Phase 2 façade, Bangko Sentral ng Pilipinas, Hilton Manila, the Marriott Grand Ballroom, Shangri-La properties in Makati, EDSA, and Mactan, Conrad Hotel, Globe Telecom Headquarters, and St. Luke’s Medical Center.",
+      "Focus": "Controls architecture\nSystem integration\nOn-site commissioning\nHospitality & infrastructure",
+      "Projects": "CCLEX Phase 2\nBangko Sentral ng Pilipinas\nHilton Manila\nMarriott Grand Ballroom\nShangri-La Makati / EDSA / Mactan\nGlobe Telecom HQ"
+    },
+    {
+      "SeedKey": "marry-grace-benigla",
+      "Name": "Engr. Marry Grace Benigla, REE, SO2",
+      "ShortName": "Marry Grace Benigla",
+      "Role": "Lighting Engineer / Safety Officer",
+      "Location": "Manila",
+      "Portrait": "team/grace.jpg",
+      "Partner": false,
+      "Bio": "Grace prepares photometric calculations, electrical load schedules, and CAD layouts to ensure every studio deliverable passes local building code inspections. A Registered Electrical Engineer and certified Safety Officer, she graduated as an academic scholar and Dean’s Lister from Colegio de San Juan de Letran, earning Best Electrical Engineering Student and Best in Thesis.\nShe presented published research on solar-powered real-time monitoring systems at the 5th International Conference on Computer Applications Technology in Fukuoka, Japan, and completed training at the Parañaque Office of the Building Official reviewing electrical plans and load schedules.",
+      "Focus": "Photometric calculations\nElectrical load schedules\nCAD documentation\nCode & safety compliance"
+    }
+  ],
+  "WiderBenchEyebrow": "The wider bench",
+  "WiderBenchTitle": "More than five names.",
+  "WiderBenchIntro": "Around the leadership team sits a working bench of engineers, documentation specialists, programmers, and fabrication partners — assembled to the scope, not carried as overhead.",
+  "BenchGroups": [
+    {
+      "SeedKey": "engineers",
+      "Title": "Electrical & lighting engineers",
+      "Body": "Photometric calculations, load schedules, CAD/Revit documentation, and code review. The team is trained to read plans the way a building official will."
+    },
+    {
+      "SeedKey": "controls",
+      "Title": "Controls & commissioning",
+      "Body": "System architecture, integration, programming, nighttime aiming, and lux verification across Lutron, Crestron, Dynalite, DALI, DMX, and BACnet/IP."
+    },
+    {
+      "SeedKey": "partners",
+      "Title": "Design & fabrication partners",
+      "Body": "LUMEA Collective in Milan, plus interior, millwork, and fabrication specialists in Manila and Pampanga for turnkey fit-out scopes."
+    }
+  ],
+  "CtaEyebrow": "Work with us",
+  "CtaTitle": "Put a name to the drawing.",
+  "CtaText": "Tell us which discipline your project needs first — design, photometrics, controls, or a full turnkey team.",
+  "CtaButtonLabel": "Start a project",
+  "CtaButtonURL": "/contact",
+  "CtaEmail": "info@croixlighting.com.ph",
+  "CtaPhone": "+63 969 222 8111"
+}
