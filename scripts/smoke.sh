@@ -4,11 +4,12 @@
 #
 # Checks:
 #   1. The database schema builds.
-#   2. The seed imports the content.
+#   2. The seed imports the content and publishes pages it creates.
 #   3. A second seed run is a no-op and does not change any record totals.
-#   4. The GraphQL schema builds.
-#   5. Every top-level query resolves with the expected seed values.
-#   6. The public schema exposes no mutations.
+#   4. An editor-unpublished page stays offline after a seed run.
+#   5. The GraphQL schema builds.
+#   6. Every top-level query resolves with the expected seed values.
+#   7. The public schema exposes no mutations.
 #
 # Requires curl and python3, and a running site whose docroot contains the
 # GraphQL endpoint. Override the defaults with:
@@ -24,6 +25,8 @@ BASE_URL="${SMOKE_BASE_URL:-http://localhost:8000/public}"
 GRAPHQL_URL="${SMOKE_GRAPHQL_URL:-${BASE_URL%/}/graphql}"
 SAKE="${SAKE_BIN:-vendor/bin/sake}"
 ASSERT="${SMOKE_ASSERT:-scripts/smoke_assert.py}"
+PHP_BIN="${PHP_BIN:-php}"
+PAGE_STATE="${PAGE_STATE:-scripts/page_state.php}"
 
 fail() {
     printf 'FAIL: %s\n' "$*" >&2
@@ -36,8 +39,10 @@ pass() {
 
 command -v curl >/dev/null 2>&1 || fail "curl is required"
 command -v python3 >/dev/null 2>&1 || fail "python3 is required"
+command -v "$PHP_BIN" >/dev/null 2>&1 || fail "$PHP_BIN is required"
 [ -x "$SAKE" ] || fail "$SAKE is not executable"
 [ -f "$ASSERT" ] || fail "$ASSERT is missing"
+[ -f "$PAGE_STATE" ] || fail "$PAGE_STATE is missing"
 
 printf '==> Building database\n'
 "$SAKE" db:build --flush --no-interaction
@@ -45,6 +50,11 @@ printf '==> Building database\n'
 printf '==> Seeding content\n'
 first_seed="$("$SAKE" tasks:seed-croix-content --no-interaction 2>&1)"
 printf '%s\n' "$first_seed"
+
+work_state="$("$PHP_BIN" "$PAGE_STATE" status work)" \
+    || fail "could not read the publish state of /work"
+[ "$work_state" = "published" ] || fail "a page created by the seed was not published (got $work_state)"
+pass "new seed page /work was published"
 
 printf '==> Seeding again (idempotency)\n'
 second_seed="$("$SAKE" tasks:seed-croix-content --no-interaction 2>&1)"
@@ -64,6 +74,28 @@ if [ "$first_totals" != "$second_totals" ]; then
 fi
 
 pass "second seed run created/updated nothing and record totals were unchanged"
+
+printf '==> Checking the unpublished-page policy\n'
+"$PHP_BIN" "$PAGE_STATE" unpublish terms >/dev/null \
+    || fail "could not unpublish /terms for the regression check"
+
+third_seed="$("$SAKE" tasks:seed-croix-content --no-interaction 2>&1)"
+printf '%s\n' "$third_seed"
+
+printf '%s\n' "$third_seed" | grep -q 'no live version; seed fields updated in draft' \
+    || fail "the seed did not warn about the unpublished page"
+
+terms_state="$("$PHP_BIN" "$PAGE_STATE" status terms)" \
+    || fail "could not read the publish state of /terms"
+[ "$terms_state" = "draft" ] || fail "the seed republished an editor-unpublished page (got $terms_state)"
+pass "editor-unpublished /terms stayed offline after a seed run"
+
+"$PHP_BIN" "$PAGE_STATE" publish terms >/dev/null \
+    || fail "could not restore /terms after the regression check"
+terms_state="$("$PHP_BIN" "$PAGE_STATE" status terms)" \
+    || fail "could not read the restored publish state of /terms"
+[ "$terms_state" = "published" ] || fail "could not restore /terms (got $terms_state)"
+pass "/terms was restored for the remaining checks"
 
 printf '==> Checking smoke assertions\n'
 python3 "$ASSERT" --self-test || fail "smoke assertion self-test failed"

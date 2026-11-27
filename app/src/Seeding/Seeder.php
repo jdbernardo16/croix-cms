@@ -273,7 +273,7 @@ abstract class Seeder
         $this->publishWrittenRecords($this->seedRepeaters($page, $data, $repeaters, $result));
 
         $managedFields = array_merge($fields, ['ParentID', 'SeedKey'], $imageFields);
-        $this->publishPageIfSafe($page, $managedFields, $pageIsNew || $changed > 0);
+        $this->publishPageIfSafe($page, $managedFields, $pageIsNew || $changed > 0, $pageIsNew);
 
         $this->output->writeln(sprintf(
             '  %s: %s',
@@ -436,15 +436,36 @@ abstract class Seeder
      * in any other field, the page is left in draft and the run reports why;
      * the editor decides when to publish their work.
      *
+     * A page with no live version is published only when this run created it.
+     * A pre-existing page without a live version was unpublished by an editor
+     * (or never published); the seed updates its own fields in draft, leaves
+     * the page offline, and warns. Never bring editor-unpublished content back
+     * online.
+     *
      * @param array<int, string> $managedFields
-     * @return string published|unchanged|skipped
+     * @param bool $pageCreated Whether this seed run created the page.
+     * @param bool $pageAdopted Whether this run adopted an existing default page.
+     * @return string published|unchanged|skipped|unpublished
      */
-    protected function publishPageIfSafe(SiteTree $page, array $managedFields, bool $pageChanged): string
-    {
+    protected function publishPageIfSafe(
+        SiteTree $page,
+        array $managedFields,
+        bool $pageChanged,
+        bool $pageCreated = false,
+        bool $pageAdopted = false
+    ): string {
         if (!$page->isPublished()) {
-            $page->publishSingle();
+            if ($pageCreated) {
+                $page->publishSingle();
 
-            return 'published';
+                return 'published';
+            }
+
+            $message = '  <comment>%s: %spage has no live version; seed fields updated in draft '
+                . 'and the page left offline. Publish it in the CMS when it is ready.</comment>';
+            $this->output->writeln(sprintf($message, $page->Title, $pageAdopted ? 'adopted ' : ''));
+
+            return 'unpublished';
         }
 
         if (!$pageChanged || !$page->stagesDiffer()) {

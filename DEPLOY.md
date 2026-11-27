@@ -161,7 +161,8 @@ is slow.
 (hPanel → Databases → phpMyAdmin → Export), and run the full smoke test before
 editors take over — or against a staging database — not after live content
 exists. The seed re-applies every seed-owned field, so editor changes to those
-fields are overwritten and seed-owned pages may be republished.
+fields are overwritten and seed-owned pages with no editor draft changes are
+republished. Pages an editor unpublished stay offline.
 
 Needs `curl` and `python3` on the host (`TBD` on shared hosting); if `python3`
 is missing, use the §5 curl check plus an `/admin` spot check.
@@ -184,17 +185,22 @@ cannot block publishing.
 
 ## 9. noindex and hardening
 
-Add this to `public/.htaccess` (Apache/LiteSpeed):
+The noindex policy is committed, not configured on the server:
 
-```apache
-<IfModule mod_headers.c>
-    Header always set X-Robots-Tag "noindex, nofollow, noarchive"
-</IfModule>
+- `public/robots.txt` serves `User-agent: *` + `Disallow: /`.
+- `public/.htaccess` serves `X-Robots-Tag "noindex, nofollow"` on every
+  response, including `/admin`.
+
+Verify after upload:
+
+```sh
+curl -sS https://cms.croixlighting.com.ph/robots.txt
+curl -sSI https://cms.croixlighting.com.ph/admin | grep -i '^x-robots-tag:'
 ```
 
-The file is tracked in git: commit the change so a later upload does not drop
-it. A docroot `robots.txt` with `Disallow: /` is optional; the header also
-covers `/admin`. Also confirm `SS_ENVIRONMENT_TYPE` is `live`, `public/.htaccess`
+The first command must print the `Disallow: /` rule; the second must print
+`noindex, nofollow`. Both files are tracked in git, so a later upload must not
+drop them. Also confirm `SS_ENVIRONMENT_TYPE` is `live`, `public/.htaccess`
 still denies the vendor directory, `.env`, composer files, and logs, and `app/`
 and `.env` are not web-reachable.
 
@@ -212,7 +218,8 @@ vendor/bin/sake tasks:seed-croix-content --no-interaction
 ```
 
 The seed step is destructive to seed-owned fields: it re-applies `app/seed/*.json`
-and can revert editor changes to those fields and republish seed-owned pages.
+and can revert editor changes to those fields. It does not republish pages an
+editor unpublished.
 Run it only with a fresh database export, and prefer skipping it on a redeploy
 that does not change seed data.
 

@@ -158,7 +158,13 @@ final class HomeSeeder extends Seeder
         $this->publishWrittenRecords($this->seedRepeaters($page, $data, $repeaters, $result));
 
         $managedFields = array_merge(self::FIELDS, ['ParentID', 'SeedKey'], self::IMAGE_FIELDS);
-        $this->publishPageIfSafe($page, $managedFields, $pageIsNew || $adopted || $changed > 0);
+        $this->publishPageIfSafe(
+            $page,
+            $managedFields,
+            $pageIsNew || $adopted || $changed > 0,
+            $pageIsNew,
+            $adopted
+        );
 
         $this->output->writeln(sprintf(
             '  HomePage: %s',

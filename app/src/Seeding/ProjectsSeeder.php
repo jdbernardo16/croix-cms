@@ -134,7 +134,7 @@ final class ProjectsSeeder extends Seeder
             $this->publishWrittenRecords($galleryWritten);
 
             $managedFields = array_merge(self::FIELDS, ['ParentID', 'SeedKey'], ['HeroImage', 'OGImage']);
-            $this->publishPageIfSafe($page, $managedFields, $pageIsNew || $changed > 0);
+            $this->publishPageIfSafe($page, $managedFields, $pageIsNew || $changed > 0, $pageIsNew);
         }
 
         $this->output->writeln(sprintf(

@@ -85,8 +85,13 @@ non-image extensions are rejected.
 
 The seed writes to the draft stage and publishes only what it owns.
 
-- A page is published when the seed created it, or when every draft difference
-  from the live version is a field the seed manages.
+- A page the seed creates in this run is published immediately.
+- An existing page with a live version is published only when every draft
+  difference from the live version is a field the seed manages.
+- An existing page with no live version (an editor unpublished it, or it was
+  never published) is never republished: the seed updates its own fields in
+  draft, leaves the page offline, and prints a warning. Publishing stays an
+  editor decision.
 - If an editor has unpublished changes in any other field, the seed updates its
   own fields in draft but leaves the page unpublished and prints a warning.
 - Repeater records the seed writes are published individually; editor-created

@@ -110,7 +110,7 @@ final class LegalSeeder extends Seeder
             }
 
             $managedFields = array_merge(self::FIELDS, ['ParentID', 'SeedKey'], ['OGImage']);
-            $this->publishPageIfSafe($page, $managedFields, $pageIsNew || $changed > 0);
+            $this->publishPageIfSafe($page, $managedFields, $pageIsNew || $changed > 0, $pageIsNew);
 
             $this->output->writeln(sprintf(
                 '  LegalPage "%s": %s',
