@@ -2,11 +2,23 @@
 
 namespace App\Tasks;
 
+use App\Models\DisciplineCard;
+use App\Models\GalleryImage;
 use App\Models\NavItem;
+use App\Models\StatItem;
+use App\Models\StepItem;
+use App\PageTypes\HomePage;
+use App\PageTypes\ProjectPage;
 use RuntimeException;
+use SilverStripe\Assets\Image;
+use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\Dev\BuildTask;
+use SilverStripe\ORM\DataObject;
+use SilverStripe\ORM\FieldType\DBBoolean;
+use SilverStripe\ORM\FieldType\DBInt;
 use SilverStripe\PolyExecution\PolyOutput;
 use SilverStripe\SiteConfig\SiteConfig;
+use SilverStripe\Versioned\Versioned;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 
@@ -33,6 +45,8 @@ class SeedCroixContentTask extends BuildTask
 
     private const SEED_DIR = 'app/seed';
 
+    private const SEED_IMAGE_DIR = 'app/seed/images';
+
     /**
      * SiteConfig DB fields managed by settings.json. "SiteName" is handled
      * separately because it maps to the core "Title" field.
@@ -53,16 +67,131 @@ class SeedCroixContentTask extends BuildTask
         'DefaultMetaDescription',
     ];
 
+    /**
+     * Scalar HomePage fields managed by home.json.
+     */
+    private const HOME_FIELDS = [
+        'Title',
+        'MenuTitle',
+        'MetaTitle',
+        'MetaDescription',
+        'HeroTopBarLeft',
+        'HeroTopBarCentre',
+        'HeroTopBarRight',
+        'HeroEyebrow',
+        'HeroTitleLine1',
+        'HeroTitleLine2',
+        'HeroIntro',
+        'HeroPrimaryLabel',
+        'HeroPrimaryURL',
+        'HeroSecondaryLabel',
+        'HeroSecondaryURL',
+        'HeroCredentials',
+        'HeroImageAlt',
+        'HeroBadge',
+        'HeroPlateLabel',
+        'HeroPlateTitle',
+        'HeroPlateMeta',
+        'HeroCaptionLeft',
+        'HeroCaptionRight',
+        'TickerItems',
+        'DisciplinesEyebrow',
+        'DisciplinesTitleLine1',
+        'DisciplinesTitleLine2',
+        'DisciplinesIntro',
+        'DisciplinesFooterLeft',
+        'DisciplinesFooterRight',
+        'WorkEyebrow',
+        'WorkTitle',
+        'WorkIntro',
+        'WorkFooterNote',
+        'WorkFooterLinkLabel',
+        'ProofEyebrow',
+        'ProofTitleLine1',
+        'ProofTitleLine2',
+        'ProofIntro',
+        'ProofImageAlt',
+        'ProofImageBadge',
+        'ProofImageCaption',
+        'ProofImageMeta',
+        'ProofImageFooterLeft',
+        'ProofImageFooterRight',
+        'ProofSequenceLabel',
+        'ProofPhaseCount',
+        'ProofFooterNote',
+        'ProofFooterLinkLabel',
+        'ContactEyebrow',
+        'ContactTitleLine1',
+        'ContactTitleLine2',
+        'ContactIntro',
+        'ContactEmail',
+        'ContactFormLabel',
+        'ContactChecklistTitle',
+        'ContactChecklist',
+        'ContactResponseLabel',
+        'ContactResponseValue',
+        'ContactPhoneNote',
+        'CtaEyebrow',
+        'CtaTitle',
+        'CtaText',
+        'CtaButtonLabel',
+        'CtaButtonURL',
+        'CtaEmail',
+        'CtaPhone',
+    ];
+
+    /**
+     * HomePage image fields managed by home.json.
+     */
+    private const HOME_IMAGE_FIELDS = [
+        'HeroImage',
+        'ProofImage',
+        'OGImage',
+    ];
+
+    /**
+     * Scalar ProjectPage fields managed by projects.json.
+     */
+    private const PROJECT_FIELDS = [
+        'Title',
+        'MenuTitle',
+        'MetaTitle',
+        'MetaDescription',
+        'Location',
+        'Sector',
+        'Collaborator',
+        'Scope',
+        'Summary',
+        'Context',
+        'Approach',
+        'HeroImageAlt',
+        'HeroImagePosition',
+        'Plate',
+        'ServicesList',
+        'Featured',
+        'SortOrder',
+    ];
+
+    /**
+     * Images already imported during this run, keyed by seed path.
+     *
+     * @var array<string, Image>
+     */
+    private array $imageCache = [];
+
     protected function execute(InputInterface $input, PolyOutput $output): int
     {
         try {
             $seed = $this->loadSeedFiles();
 
-            if (!array_key_exists('settings', $seed)) {
-                throw new RuntimeException(sprintf(
-                    'Required seed file %s/settings.json is missing.',
-                    self::SEED_DIR
-                ));
+            foreach (['settings', 'home', 'projects'] as $required) {
+                if (!array_key_exists($required, $seed)) {
+                    throw new RuntimeException(sprintf(
+                        'Required seed file %s/%s.json is missing.',
+                        self::SEED_DIR,
+                        $required
+                    ));
+                }
             }
 
             $created = 0;
@@ -71,6 +200,14 @@ class SeedCroixContentTask extends BuildTask
             [$settingsUpdated, $navCreated, $navUpdated] = $this->seedSettings($seed['settings'], $output);
             $created += $navCreated;
             $updated += $settingsUpdated + $navUpdated;
+
+            [$homeCreated, $homeUpdated] = $this->seedHome($seed['home'], $output);
+            $created += $homeCreated;
+            $updated += $homeUpdated;
+
+            [$projectCreated, $projectUpdated] = $this->seedProjects($seed['projects'], $output);
+            $created += $projectCreated;
+            $updated += $projectUpdated;
 
             $output->writeln('');
             $output->writeln(sprintf('<info>Seed complete: %d created, %d updated.</info>', $created, $updated));
@@ -205,5 +342,407 @@ class SeedCroixContentTask extends BuildTask
         ));
 
         return [$settingsUpdated > 0 ? 1 : 0, $navCreated, $navUpdated];
+    }
+
+    /**
+     * Seed the home page singleton and its owned records from home.json.
+     *
+     * @return array{0: int, 1: int} [created, updated]
+     */
+    private function seedHome(array $data, PolyOutput $output): array
+    {
+        $output->writeln('Seeding <info>home.json</info>');
+
+        $urlSegment = (string) ($data['URLSegment'] ?? 'home');
+        // The home page is a singleton: identify it by class, not by slug, so a
+        // CMS-renamed URL segment cannot spawn a second home page.
+        $page = HomePage::get()->first();
+        $created = 0;
+        $updated = 0;
+        $pageIsNew = false;
+
+        if (!$page) {
+            $defaultHome = SiteTree::get()->filter('URLSegment', $urlSegment)->first();
+
+            if ($defaultHome && !$defaultHome instanceof HomePage) {
+                // Adopt the default CMS home page instead of leaving the site
+                // root occupied by a boilerplate Page.
+                $page = $defaultHome->newClassInstance(HomePage::class);
+            } else {
+                $page = HomePage::create();
+                $page->URLSegment = $urlSegment;
+                $page->ParentID = 0;
+                $pageIsNew = true;
+            }
+        }
+
+        $changed = $this->applyFields($page, $data, self::HOME_FIELDS);
+
+        foreach (self::HOME_IMAGE_FIELDS as $field) {
+            $path = (string) ($data[$field] ?? '');
+
+            if ($path === '') {
+                continue;
+            }
+
+            $image = $this->seedImage($path);
+
+            if ((int) $page->{$field . 'ID'} !== (int) $image->ID) {
+                $page->{$field . 'ID'} = $image->ID;
+                $changed++;
+            }
+        }
+
+        if ($pageIsNew || $changed > 0) {
+            $page->write();
+        }
+
+        if ($pageIsNew) {
+            $created++;
+        } elseif ($changed > 0) {
+            $updated++;
+        }
+
+        $repeaters = [
+            ['DisciplineCards', DisciplineCard::class, $this->seedRepeater(
+                DisciplineCard::class,
+                'HomePage',
+                (int) $page->ID,
+                $data['DisciplineCards'] ?? [],
+                ['Number', 'Title', 'Body', 'Meta', 'ImageAlt', 'SortOrder'],
+                ['Image'],
+                'DisciplineCards'
+            )],
+            ['StatItems', StatItem::class, $this->seedRepeater(
+                StatItem::class,
+                'HomePage',
+                (int) $page->ID,
+                $data['StatItems'] ?? [],
+                ['Value', 'Label', 'Note', 'SortOrder'],
+                [],
+                'StatItems'
+            )],
+            ['StepItems', StepItem::class, $this->seedRepeater(
+                StepItem::class,
+                'HomePage',
+                (int) $page->ID,
+                $data['StepItems'] ?? [],
+                ['Title', 'Note', 'SortOrder'],
+                [],
+                'StepItems'
+            )],
+        ];
+
+        $repeatersNeedPublish = false;
+
+        foreach ($repeaters as [$label, $recordClass, [$repeaterCreated, $repeaterUpdated, $needsPublish]]) {
+            $output->writeln(sprintf(
+                '  %s: %d created, %d updated (%d total)',
+                $label,
+                $repeaterCreated,
+                $repeaterUpdated,
+                $recordClass::get()->filter('HomePageID', $page->ID)->count()
+            ));
+            $created += $repeaterCreated;
+            $updated += $repeaterUpdated;
+            $repeatersNeedPublish = $repeatersNeedPublish || $needsPublish;
+        }
+
+        $this->publishPage($page, $repeatersNeedPublish);
+
+        $output->writeln(sprintf(
+            '  HomePage: %s',
+            $pageIsNew ? 'created' : ($changed > 0 ? 'updated' : 'unchanged')
+        ));
+
+        return [$created, $updated];
+    }
+
+    /**
+     * Seed the project case studies and their galleries from projects.json.
+     *
+     * @return array{0: int, 1: int} [created, updated]
+     */
+    private function seedProjects(array $projects, PolyOutput $output): array
+    {
+        $output->writeln('Seeding <info>projects.json</info>');
+
+        if (!array_is_list($projects)) {
+            throw new RuntimeException('projects.json must contain a list of projects.');
+        }
+
+        $created = 0;
+        $updated = 0;
+        $galleryCreatedTotal = 0;
+        $galleryUpdatedTotal = 0;
+
+        foreach ($projects as $index => $data) {
+            if (!is_array($data)) {
+                throw new RuntimeException(sprintf('projects.json[%d] must be an object.', $index));
+            }
+
+            $urlSegment = (string) ($data['URLSegment'] ?? '');
+
+            if ($urlSegment === '') {
+                throw new RuntimeException(sprintf('projects.json[%d] requires a "URLSegment".', $index));
+            }
+
+            $page = ProjectPage::get()->filter('URLSegment', $urlSegment)->first();
+            $pageIsNew = !$page;
+
+            if ($pageIsNew) {
+                $page = ProjectPage::create();
+                $page->URLSegment = $urlSegment;
+                $page->ParentID = 0;
+            }
+
+            $changed = $this->applyFields($page, $data, self::PROJECT_FIELDS);
+
+            foreach (['HeroImage', 'OGImage'] as $field) {
+                $path = (string) ($data[$field] ?? '');
+
+                if ($path === '') {
+                    continue;
+                }
+
+                $image = $this->seedImage($path);
+
+                if ((int) $page->{$field . 'ID'} !== (int) $image->ID) {
+                    $page->{$field . 'ID'} = $image->ID;
+                    $changed++;
+                }
+            }
+
+            if ($pageIsNew || $changed > 0) {
+                $page->write();
+            }
+
+            if ($pageIsNew) {
+                $created++;
+            } elseif ($changed > 0) {
+                $updated++;
+            }
+
+            [$galleryCreated, $galleryUpdated, $galleryNeedsPublish] = $this->seedRepeater(
+                GalleryImage::class,
+                'ProjectPage',
+                (int) $page->ID,
+                $data['Gallery'] ?? [],
+                ['Alt', 'Caption', 'SortOrder'],
+                ['Image'],
+                'Gallery'
+            );
+
+            $galleryCreatedTotal += $galleryCreated;
+            $galleryUpdatedTotal += $galleryUpdated;
+
+            $this->publishPage($page, $galleryNeedsPublish);
+        }
+
+        $created += $galleryCreatedTotal;
+        $updated += $galleryUpdatedTotal;
+
+        $output->writeln(sprintf(
+            '  Gallery: %d created, %d updated (%d total)',
+            $galleryCreatedTotal,
+            $galleryUpdatedTotal,
+            GalleryImage::get()->count()
+        ));
+        $output->writeln(sprintf(
+            '  ProjectPages: %d published (%d total)',
+            Versioned::get_by_stage(ProjectPage::class, Versioned::LIVE)->count(),
+            ProjectPage::get()->count()
+        ));
+
+        return [$created, $updated];
+    }
+
+    /**
+     * Upsert owned records for a page relation, keyed by SeedKey.
+     *
+     * @param class-string<DataObject> $recordClass
+     * @param array<int, mixed> $items
+     * @param array<int, string> $fields
+     * @param array<int, string> $imageFields
+     * @return array{0: int, 1: int, 2: bool} [created, updated, needsPublish]
+     */
+    private function seedRepeater(
+        string $recordClass,
+        string $ownerField,
+        int $ownerID,
+        array $items,
+        array $fields,
+        array $imageFields,
+        string $label
+    ): array {
+        if (!is_array($items)) {
+            throw new RuntimeException(sprintf('%s must be an array of records.', $label));
+        }
+
+        $created = 0;
+        $updated = 0;
+        $needsPublish = false;
+        $ownerColumn = $ownerField . 'ID';
+
+        foreach ($items as $index => $item) {
+            if (!is_array($item)) {
+                throw new RuntimeException(sprintf('%s[%d] must be an object.', $label, $index));
+            }
+
+            $seedKey = (string) ($item['SeedKey'] ?? '');
+
+            if ($seedKey === '') {
+                throw new RuntimeException(sprintf('%s[%d] requires a "SeedKey".', $label, $index));
+            }
+
+            /** @var DataObject|null $record */
+            $record = $recordClass::get()
+                ->filter([
+                    $ownerColumn => $ownerID,
+                    'SeedKey' => $seedKey,
+                ])
+                ->first();
+
+            $isNew = !$record;
+
+            if ($isNew) {
+                $record = $recordClass::create();
+                $record->{$ownerColumn} = $ownerID;
+                $record->SeedKey = $seedKey;
+                $created++;
+            }
+
+            $item['SortOrder'] = $item['SortOrder'] ?? ($index + 1);
+            $changed = $this->applyFields($record, $item, $fields);
+
+            foreach ($imageFields as $field) {
+                $path = (string) ($item[$field] ?? '');
+
+                if ($path === '') {
+                    continue;
+                }
+
+                $image = $this->seedImage($path);
+
+                if ((int) $record->{$field . 'ID'} !== (int) $image->ID) {
+                    $record->{$field . 'ID'} = $image->ID;
+                    $changed++;
+                }
+            }
+
+            if ($isNew || $changed > 0) {
+                $record->write();
+
+                if (!$isNew) {
+                    $updated++;
+                }
+            }
+
+            if (
+                $record->hasExtension(Versioned::class)
+                && (!$record->isPublished() || $record->isModifiedOnDraft())
+            ) {
+                $needsPublish = true;
+            }
+        }
+
+        return [$created, $updated, $needsPublish];
+    }
+
+    /**
+     * Assign the given scalar fields from seed data, returning the change count.
+     *
+     * @param array<int, string> $fields
+     */
+    private function applyFields(DataObject $record, array $data, array $fields): int
+    {
+        $changed = 0;
+
+        foreach ($fields as $field) {
+            if (!array_key_exists($field, $data)) {
+                continue;
+            }
+
+            $dbObject = $record->dbObject($field);
+
+            if (!$dbObject) {
+                throw new RuntimeException(sprintf(
+                    'Seed field "%s" does not exist on %s.',
+                    $field,
+                    get_class($record)
+                ));
+            }
+
+            $value = $data[$field];
+
+            if ($dbObject instanceof DBBoolean) {
+                $value = (bool) $value;
+                $isDifferent = (bool) $record->$field !== $value;
+            } elseif ($dbObject instanceof DBInt) {
+                $value = (int) $value;
+                $isDifferent = (int) $record->$field !== $value;
+            } else {
+                $value = (string) $value;
+                $isDifferent = (string) $record->$field !== $value;
+            }
+
+            if ($isDifferent) {
+                $record->$field = $value;
+                $changed++;
+            }
+        }
+
+        return $changed;
+    }
+
+    /**
+     * Import a seed image once per run and return its published record.
+     */
+    private function seedImage(string $relativePath): Image
+    {
+        $relativePath = ltrim(str_replace('\\', '/', $relativePath), '/');
+
+        if (isset($this->imageCache[$relativePath])) {
+            return $this->imageCache[$relativePath];
+        }
+
+        $source = BASE_PATH . '/' . self::SEED_IMAGE_DIR . '/' . $relativePath;
+
+        if (!is_file($source)) {
+            throw new RuntimeException(sprintf('Seed image %s is missing.', $source));
+        }
+
+        $targetPath = 'Uploads/Seed/' . $relativePath;
+
+        /** @var Image|null $image */
+        $image = Image::get()->filter('FileFilename', $targetPath)->first();
+
+        if (!$image) {
+            $image = Image::create();
+            $result = $image->setFromLocalFile($source, $targetPath);
+
+            if ($result === false) {
+                throw new RuntimeException(sprintf('Could not import seed image %s.', $relativePath));
+            }
+
+            $image->Title = pathinfo($relativePath, PATHINFO_FILENAME);
+            $image->write();
+        }
+
+        if (!$image->isPublished()) {
+            $image->publishSingle();
+        }
+
+        return $this->imageCache[$relativePath] = $image;
+    }
+
+    /**
+     * Publish a page (and its owned assets) when it has draft changes.
+     */
+    private function publishPage(SiteTree $page, bool $force = false): void
+    {
+        if ($force || !$page->isPublished() || $page->isModifiedOnDraft()) {
+            $page->publishRecursive();
+        }
     }
 }

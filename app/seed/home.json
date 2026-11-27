@@ -1,0 +1,144 @@
+{
+  "Title": "Home",
+  "URLSegment": "home",
+  "MetaTitle": "CROIX — Light, resolved.",
+  "MetaDescription": "Turnkey architectural lighting design, photometric engineering, and control systems. Milanese design leadership, Manila delivery.",
+  "HeroTopBarLeft": "CROIX / Turnkey lighting & control",
+  "HeroTopBarCentre": "Manila 14.48°N 121.02°E · Milan 45.46°N 9.19°E",
+  "HeroTopBarRight": "Edition 2026",
+  "HeroEyebrow": "Architectural lighting · Photometric engineering",
+  "HeroTitleLine1": "Light,",
+  "HeroTitleLine2": "resolved",
+  "HeroIntro": "Milanese design leadership. Manila engineering. One accountable team for lighting design, DIALux verification, controls, and commissioning — from first sketch to opening night.",
+  "HeroPrimaryLabel": "Start a project",
+  "HeroPrimaryURL": "/contact",
+  "HeroSecondaryLabel": "Selected work",
+  "HeroSecondaryURL": "/work",
+  "HeroCredentials": "UGR < 19\nCRI 95+\nDIALux evo verified\nIP66 / IP67",
+  "HeroImage": "museum-figure.jpg",
+  "HeroImageAlt": "A visitor looking at a painting lit by a single warm spotlight",
+  "HeroBadge": "2700K",
+  "HeroPlateLabel": "Study 01 / Nocturne",
+  "HeroPlateTitle": "One source, one subject",
+  "HeroPlateMeta": "CRI 95+ / 24° beam",
+  "HeroCaptionLeft": "Aperture 01",
+  "HeroCaptionRight": "Manila / Milan",
+  "TickerItems": "Arena di Verona\nCultural Center of the Philippines\nNSCR Malolos–Clark\nOur Habitas AlUla\nBenetton Group\nJW Marriott Jeju\nCCLEX Phase 2\nBellaroca Island Resort",
+  "DisciplinesEyebrow": "02 / Two systems, one standard",
+  "DisciplinesTitleLine1": "One studio.",
+  "DisciplinesTitleLine2": "Two ways of seeing.",
+  "DisciplinesIntro": "Museum-grade hospitality asks for softness, materiality, and restraint. Industrial infrastructure asks for proof, enclosure ratings, and zero failure. We run both from the same drawing set — without cross-contaminating the palette, the typography, or the approval path.",
+  "DisciplinesFooterLeft": "Drag the aperture",
+  "DisciplinesFooterRight": "Same logo. Same standard. Different room.",
+  "DisciplineCards": [
+    {
+      "SeedKey": "architectural",
+      "Number": "01 / Architectural",
+      "Title": "Gallery light",
+      "Body": "Museums, hospitality, and heritage. Soft gradients, honest materials, and a night sky left alone.",
+      "Meta": "2700K · CRI 95+ · UGR < 19",
+      "Image": "beam-wall.jpg",
+      "ImageAlt": "Daylight falling through a quiet concrete stair"
+    },
+    {
+      "SeedKey": "industrial",
+      "Number": "02 / Industrial",
+      "Title": "Precision light",
+      "Body": "Explosion-proof, outdoor egress, and marine. Sealed enclosures, verified photometrics, and documents that pass inspection.",
+      "Meta": "IP66/67 · IK10 · 316L",
+      "Image": "port.jpg",
+      "ImageAlt": "Port cranes lit against a deep blue night sky"
+    }
+  ],
+  "WorkEyebrow": "03 / Selected work",
+  "WorkTitle": "Light, in the field.",
+  "WorkIntro": "Heritage landmarks, luxury resorts, public transport, and workplaces — often alongside Voltaire Light Design, In-visible lab, and Sergio Boccia Lighting Design.",
+  "WorkFooterNote": "Full case studies in production",
+  "WorkFooterLinkLabel": "All projects",
+  "ProofEyebrow": "04 / The evidence",
+  "ProofTitleLine1": "The numbers are",
+  "ProofTitleLine2": "part of the design.",
+  "ProofIntro": "Lighting is the one trade where “it looks fine” is not a submittal. Every scheme leaves the studio with illuminance values, glare limits, load schedules, and a code path.",
+  "ProofImage": "projects/ccp-int-false.jpg",
+  "ProofImageAlt": "DIALux false-colour illuminance map of the Cultural Center of the Philippines grand lobby",
+  "ProofImageBadge": "DIALux evo / verified",
+  "ProofImageCaption": "CCP Grand Lobby — false-colour illuminance",
+  "ProofImageMeta": "UGR < 19 · 150 lx target",
+  "ProofImageFooterLeft": "Photometric proof, not a mood board",
+  "ProofImageFooterRight": "Sheet 01 / 05",
+  "StatItems": [
+    {
+      "SeedKey": "fees",
+      "Value": "35–55%",
+      "Label": "Lower consultancy fees",
+      "Note": "Against comparable studios in North America, Europe, the Middle East, and Australia."
+    },
+    {
+      "SeedKey": "glare",
+      "Value": "UGR < 19",
+      "Label": "Glare compliance",
+      "Note": "Verified in DIALux evo before a single fixture is purchased."
+    },
+    {
+      "SeedKey": "volume",
+      "Value": "5,000 m²",
+      "Label": "Volume tier",
+      "Note": "Rate reductions on master plans, railways, and repetitive units."
+    },
+    {
+      "SeedKey": "phases",
+      "Value": "05",
+      "Label": "Phases, one team",
+      "Note": "Concept to commissioning, with no handover gaps."
+    }
+  ],
+  "StepItems": [
+    {
+      "SeedKey": "concept",
+      "Title": "Concept & simulation",
+      "Note": "Dialux evo, false-colour, UGR"
+    },
+    {
+      "SeedKey": "plans",
+      "Title": "Detailed plans",
+      "Note": "RCP, aiming, beam angles, Revit"
+    },
+    {
+      "SeedKey": "controls",
+      "Title": "Control architecture",
+      "Note": "SLDs, DALI / DMX, load schedules"
+    },
+    {
+      "SeedKey": "procurement",
+      "Title": "Procurement",
+      "Note": "Brand-neutral schedules, BoQ"
+    },
+    {
+      "SeedKey": "commissioning",
+      "Title": "Commissioning",
+      "Note": "Night aiming, lux verification, as-builts"
+    }
+  ],
+  "ProofSequenceLabel": "Delivery sequence",
+  "ProofPhaseCount": "05 phases",
+  "ProofFooterNote": "Three packages, one delivery standard",
+  "ProofFooterLinkLabel": "Explore services",
+  "ContactEyebrow": "05 / Start here",
+  "ContactTitleLine1": "Send the",
+  "ContactTitleLine2": "drawings",
+  "ContactIntro": "DWG, RVT, or PDF. Add mood images, your preferred package, and a target schedule. We will review the drawings and come back with a clear fee proposal within a few days.",
+  "ContactEmail": "info@croixlighting.com.ph",
+  "ContactFormLabel": "Use the project form",
+  "ContactChecklistTitle": "What to send",
+  "ContactChecklist": "Architectural plans & RCPs\nDWG, RVT, or PDF\nMood images or 3D views\nPackage + target schedule",
+  "ContactResponseLabel": "Response",
+  "ContactResponseValue": "Within a few days",
+  "ContactPhoneNote": "Prefer a call? Manila +63 969 222 8111. Milan studio hours are available for European commissions.",
+  "CtaEyebrow": "Start here",
+  "CtaTitle": "Send the drawings.",
+  "CtaText": "DWG, RVT, or PDF. Add mood images, your preferred package, and a target schedule. We will review the drawings and come back with a clear fee proposal within a few days.",
+  "CtaButtonLabel": "Start a project",
+  "CtaButtonURL": "/contact",
+  "CtaEmail": "info@croixlighting.com.ph",
+  "CtaPhone": "+63 969 222 8111"
+}

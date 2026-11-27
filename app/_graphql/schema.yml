@@ -1,8 +1,54 @@
+# The public schema is read-only and must not expose version history: version
+# history contains draft content and is a CMS-only concern.
+config:
+  modelConfig:
+    DataObject:
+      plugins:
+        versioning: false
+
 models:
+  SilverStripe\Assets\File:
+    fields:
+      Title:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveTitle']
+      AbsoluteURL:
+        type: String
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveAbsoluteURL']
+      URL:
+        type: String
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveURL']
+      Width:
+        type: Int
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveWidth']
+      Height:
+        type: Int
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHeight']
+
+  SilverStripe\Assets\Image:
+    # Public image surface consumed by the Nuxt build. Asset URLs and
+    # dimensions are methods rather than DB columns, so they are resolved
+    # explicitly instead of relying on DataObject field mapping.
+    fields:
+      Title:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveTitle']
+      AbsoluteURL:
+        type: String
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveAbsoluteURL']
+      URL:
+        type: String
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveURL']
+      Width:
+        type: Int
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveWidth']
+      Height:
+        type: Int
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHeight']
+
   SilverStripe\SiteConfig\SiteConfig:
     fields:
       SiteName: true
       Tagline: true
+      FooterIntro: true
       Email: true
       Phone: true
       ManilaAddress: true
@@ -13,6 +59,14 @@ models:
       Edition: true
       Copyright: true
       ResponseTime: true
+      DefaultMetaDescription: true
+      # Settings image relations are declared as File.
+      Wordmark:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+      Lockup:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+      DefaultOGImage:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
       NavItems:
         # Nested ordered lists are consumed as plain arrays by the Nuxt build.
         # The public schema is read-only, so CMS view permissions must not hide
@@ -28,9 +82,188 @@ models:
           SortOrder: true
           ShowInFooter: true
 
+  App\PageTypes\HomePage:
+    fields:
+      ID: true
+      Title: true
+      MenuTitle: true
+      URLSegment: true
+      MetaTitle: true
+      MetaDescription: true
+      HeroTopBarLeft: true
+      HeroTopBarCentre: true
+      HeroTopBarRight: true
+      HeroEyebrow: true
+      HeroTitleLine1: true
+      HeroTitleLine2: true
+      HeroIntro: true
+      HeroPrimaryLabel: true
+      HeroPrimaryURL: true
+      HeroSecondaryLabel: true
+      HeroSecondaryURL: true
+      HeroCredentials: true
+      HeroImageAlt: true
+      HeroBadge: true
+      HeroPlateLabel: true
+      HeroPlateTitle: true
+      HeroPlateMeta: true
+      HeroCaptionLeft: true
+      HeroCaptionRight: true
+      HeroImage:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+      TickerItems: true
+      DisciplinesEyebrow: true
+      DisciplinesTitleLine1: true
+      DisciplinesTitleLine2: true
+      DisciplinesIntro: true
+      DisciplinesFooterLeft: true
+      DisciplinesFooterRight: true
+      DisciplineCards:
+        plugins: &nestedList
+          paginateList: false
+          filter: false
+          sort: false
+          canView: false
+        fields:
+          Number: true
+          Title: true
+          Body: true
+          Meta: true
+          ImageAlt: true
+          SortOrder: true
+          Image: true
+      WorkEyebrow: true
+      WorkTitle: true
+      WorkIntro: true
+      WorkFooterNote: true
+      WorkFooterLinkLabel: true
+      ProofEyebrow: true
+      ProofTitleLine1: true
+      ProofTitleLine2: true
+      ProofIntro: true
+      ProofImage:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+      ProofImageAlt: true
+      ProofImageBadge: true
+      ProofImageCaption: true
+      ProofImageMeta: true
+      ProofImageFooterLeft: true
+      ProofImageFooterRight: true
+      ProofSequenceLabel: true
+      ProofPhaseCount: true
+      ProofFooterNote: true
+      ProofFooterLinkLabel: true
+      StatItems:
+        plugins: *nestedList
+        fields:
+          Value: true
+          Label: true
+          Note: true
+          SortOrder: true
+      StepItems:
+        plugins: *nestedList
+        fields:
+          Title: true
+          Note: true
+          SortOrder: true
+      ContactEyebrow: true
+      ContactTitleLine1: true
+      ContactTitleLine2: true
+      ContactIntro: true
+      ContactEmail: true
+      ContactFormLabel: true
+      ContactChecklistTitle: true
+      ContactChecklist: true
+      ContactResponseLabel: true
+      ContactResponseValue: true
+      ContactPhoneNote: true
+      CtaEyebrow: true
+      CtaTitle: true
+      CtaText: true
+      CtaButtonLabel: true
+      CtaButtonURL: true
+      CtaEmail: true
+      CtaPhone: true
+      OGImage:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+
+  App\PageTypes\ProjectPage:
+    fields:
+      ID: true
+      Title: true
+      MenuTitle: true
+      URLSegment: true
+      MetaTitle: true
+      MetaDescription: true
+      Location: true
+      Sector: true
+      Collaborator: true
+      Scope: true
+      Summary: true
+      Context: true
+      Approach: true
+      HeroImage:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+      HeroImageAlt: true
+      HeroImagePosition: true
+      Plate: true
+      ServicesList: true
+      Featured: true
+      SortOrder: true
+      Gallery:
+        plugins: *nestedList
+        fields:
+          Alt: true
+          Caption: true
+          SortOrder: true
+          Image: true
+      OGImage:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
+
+  App\Models\DisciplineCard:
+    fields:
+      Number: true
+      Title: true
+      Body: true
+      Meta: true
+      ImageAlt: true
+      SortOrder: true
+      Image: true
+
+  App\Models\StatItem:
+    fields:
+      Value: true
+      Label: true
+      Note: true
+      SortOrder: true
+
+  App\Models\StepItem:
+    fields:
+      Title: true
+      Note: true
+      SortOrder: true
+
+  App\Models\GalleryImage:
+    fields:
+      Alt: true
+      Caption: true
+      SortOrder: true
+      Image: true
+
 queries:
   siteSettings:
     type: SiteConfig
     resolver: ['App\GraphQL\Resolver\SiteResolver', 'resolveSiteSettings']
+  homePage:
+    type: HomePage
+    resolver: ['App\GraphQL\Resolver\PageResolver', 'resolveHomePage']
+  projects:
+    type: '[ProjectPage!]!'
+    resolver: ['App\GraphQL\Resolver\PageResolver', 'resolveProjects']
+  project:
+    type: ProjectPage
+    args:
+      slug: String!
+    resolver: ['App\GraphQL\Resolver\PageResolver', 'resolveProject']
 
 types: {}
