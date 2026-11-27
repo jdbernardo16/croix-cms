@@ -26,7 +26,8 @@ Environment variables are documented in `.env.example`:
 
 `SS_DATABASE_CLASS`, `SS_DATABASE_SERVER`, `SS_DATABASE_USERNAME`,
 `SS_DATABASE_PASSWORD`, `SS_DATABASE_NAME`, `SS_ENVIRONMENT_TYPE`,
-`SS_DEFAULT_ADMIN_USERNAME`, `SS_DEFAULT_ADMIN_PASSWORD`.
+`SS_DEFAULT_ADMIN_USERNAME`, `SS_DEFAULT_ADMIN_PASSWORD`,
+`CROIX_BUILD_HOOK`.
 
 The CMS admin is served from `/admin`. The GraphQL endpoint is `graphql`
 relative to the site root (for example `http://localhost:8000/public/graphql`).
@@ -101,6 +102,39 @@ vendor/bin/sake graphql:build
 Resolvers read the published stage and apply `canView()` checks for anonymous
 requests.
 
+## Build webhook
+
+Set `CROIX_BUILD_HOOK` to the static-site build service webhook URL (for
+example `https://build-hook.example.com/trigger`). When it is empty or missing,
+no requests are made.
+
+Publishing or unpublishing any page, and saving `SiteConfig` (global details and
+navigation), queues a `POST` with a small JSON body:
+
+```json
+{ "source": "croix-cms", "event": "publish" }
+```
+
+Delivery rules:
+
+- The request runs in `register_shutdown_function`, so the publish request and
+  the CMS response are never blocked by a slow build service.
+- A 3 second connection/total timeout bounds the hook call.
+- A 60 second debounce, keyed by the hook URL, collapses batch publishes into
+  one build. The debounce is stored in the `BuildTrigger` cache, so it works
+  across web and CLI processes that share the same temp directory.
+- Failures (unreachable host, non-2xx response) are logged through the
+  framework `Psr\Log\LoggerInterface` and never throw from the publish path.
+  Attach a logger handler (or set `SS_ERROR_LOG`) to capture them.
+
+Force a build immediately, ignoring the debounce:
+
+```sh
+vendor/bin/sake tasks:trigger-build
+```
+
+The task exits non-zero when the hook is not configured or the request fails.
+
 ## Smoke test
 
 `scripts/smoke.sh` exercises the full local stack:
@@ -136,7 +170,9 @@ Set `SAKE_BIN` to use a different `sake` binary.
 - `app/src/PageTypes` — page types and their CMS forms
 - `app/src/Models` — repeaters owned by pages
 - `app/src/Seeding` — focused seeders and the image importer
+- `app/src/CMS` — shared CMS helpers, including the build webhook client
 - `app/src/Tasks/SeedCroixContentTask.php` — the single seed command
+- `app/src/Tasks/TriggerBuildTask.php` — manual build hook command
 - `app/src/GraphQL/Resolver` — read-only public API resolvers
 - `app/_graphql/schema.yml` — public schema
 - `app/seed` — content JSON and seed images

@@ -1,0 +1,16 @@
+---
+Name: app-build-trigger
+---
+SilverStripe\Core\Injector\Injector:
+  Psr\SimpleCache\CacheInterface.BuildTrigger:
+    factory: SilverStripe\Core\Cache\CacheFactory
+    constructor:
+      namespace: "BuildTrigger"
+
+SilverStripe\CMS\Model\SiteTree:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
+
+SilverStripe\SiteConfig\SiteConfig:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
