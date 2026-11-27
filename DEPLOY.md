@@ -1,0 +1,193 @@
+# Deploying the CROIX CMS
+
+SilverStripe 6.3 on Hostinger. It serves the admin UI and the read-only GraphQL
+API the static site build consumes. The public site deploys separately — see
+`../croix/DEPLOY-CLOUDFLARE.md`.
+
+**Runbook only — not executed.** Task 9 verification needs hPanel, SSH,
+database, and Cloudflare access. No step below is proven on the host.
+
+## Assumptions to confirm
+
+| Item | Value | Status |
+| --- | --- | --- |
+| CMS hostname | `cms.croixlighting.com.ph` | Assumed; confirm the DNS zone |
+| Document root | the project's `public/` directory | Confirm hPanel allows it |
+| SSH | required for `db:build`, `graphql:build`, seeding | Confirm the plan |
+| PHP | 8.3 or newer | Select in hPanel |
+| Database | MySQL or MariaDB | Create in hPanel |
+
+## 1. Subdomain, DNS, SSL
+
+1. hPanel → Domains → **Subdomains** → create `cms` on the main domain, with
+   the document root set to the project's `public/` directory (§3).
+2. Hostinger creates the DNS record. If the zone is hosted elsewhere, add the
+   record hPanel shows.
+3. hPanel → Security → **SSL** → install the free certificate for `cms` before
+   the first site build. The site build (`../croix/scripts/cms-pull.mjs`)
+   downloads images from the CMS over HTTPS, so a certificate error fails it.
+
+Production URLs are the subdomain root plus `/admin`, `/graphql`, and
+`/assets/`. Local development uses a `/public/` prefix instead
+(`http://localhost:8000/public/graphql`) because the dev server runs from the
+project root.
+
+## 2. Database
+
+hPanel → Databases → **MySQL Databases**: create a database and a user, grant
+all privileges, and note host, user, password, and database name. They go into
+`.env` by name (§4), never into the repository.
+
+## 3. Upload the project
+
+Everything except `public/` must sit outside the docroot:
+
+```
+~/<home>/croix-cms/             project root: app/, vendor/, composer.json, .env
+~/<home>/croix-cms/public/      document root: index.php, assets/, _resources/
+```
+
+Do not point the docroot at the project root. The committed root `.htaccess`
+only rewrites into `public/`; it is a local convenience, not a security
+boundary.
+
+`vendor/` is gitignored, so produce it on the server or upload it:
+
+- **With SSH (preferred):** upload the repository without `vendor/`, then run
+  `composer install --no-dev --optimize-autoloader` in the project root. Re-run
+  it whenever `composer.lock` changes.
+- **Without SSH:** run `composer install --no-dev --optimize-autoloader`
+  locally and upload the whole tree including `vendor/`. Leave out `.git`,
+  `.codegraph`, `silverstripe-cache`, and `.graphql-generated` (rebuilt in §5).
+
+Make `public/assets` writable by PHP (directories 755, files 644, owner
+matching the PHP user) — SilverStripe writes uploads and a generated
+`.htaccess` there.
+
+If hPanel only allows docroots inside public_html, upload to public_html/cms/
+and set the docroot to public_html/cms/public. The committed root `.htaccess`
+then forwards main-domain `/cms/*` requests into `public/`, keeping `.env` and
+`vendor/` unreachable; verify with `curl -I` before going live. Which layout
+the plan supports is `TBD`.
+
+## 4. `.env`
+
+Create `.env` in the project root, one level above the docroot, from
+`.env.example`. Keys, by name only:
+
+| Key | Purpose |
+| --- | --- |
+| `SS_DATABASE_CLASS` | `MySQLDatabase` |
+| `SS_DATABASE_SERVER` | database host from hPanel |
+| `SS_DATABASE_USERNAME` | database user |
+| `SS_DATABASE_PASSWORD` | database password |
+| `SS_DATABASE_NAME` | database name |
+| `SS_ENVIRONMENT_TYPE` | `live` |
+| `SS_DEFAULT_ADMIN_USERNAME` | first admin, created by `db:build` |
+| `SS_DEFAULT_ADMIN_PASSWORD` | first admin password |
+| `CROIX_BUILD_HOOK` | Cloudflare deploy hook URL (§8); empty disables it |
+
+`CROIX_BUILD_HOOK` is a secret — it can start production builds. Keep `.env`
+out of git, out of the docroot, and out of shared archives.
+
+## 5. Database and GraphQL schema
+
+```sh
+vendor/bin/sake db:build --no-interaction
+vendor/bin/sake graphql:build --schema=default
+```
+
+`db:build` creates the schema, default pages, and the admin from
+`SS_DEFAULT_ADMIN_*`. `graphql:build` writes `.graphql-generated/`; re-run it
+after any change to `app/_graphql/` or page/model classes. Browser `dev/build`
+does not build the GraphQL schema (that is the separate `dev/graphql/build`
+URL), and seeding is CLI-only, so plan on SSH.
+
+```sh
+curl -sS https://cms.croixlighting.com.ph/graphql \
+  -H 'Content-Type: application/json' \
+  --data '{"query":"{ siteSettings { SiteName Email } }"}'
+```
+
+Expect `{"data":{"siteSettings":{...}}}`. A 404 means the docroot or the
+`graphql` rule in `app/_config/graphql.yml` is wrong; a 500 usually means the
+schema was never built or `.graphql-generated/` is not writable.
+
+## 6. Seed content
+
+```sh
+vendor/bin/sake tasks:seed-croix-content --no-interaction
+```
+
+Imports `app/seed/*.json` and `app/seed/images/` into `Uploads/Seed/...`,
+publishing only what the seed owns. It is idempotent: a second run prints
+`Seed complete: 0 created, 0 updated.` Seeding is CLI-only
+(`$can_run_in_browser = false`), so SSH is mandatory.
+
+## 7. Smoke test
+
+Run on the server, where `vendor/bin/sake` and the database live:
+
+```sh
+SMOKE_BASE_URL=https://cms.croixlighting.com.ph \
+SMOKE_GRAPHQL_URL=https://cms.croixlighting.com.ph/graphql \
+scripts/smoke.sh
+```
+
+It runs `db:build --flush`, seeds twice, rebuilds the schema, and asserts every
+top-level query. The flush empties the cache, so the first request afterwards
+is slow. Needs `curl` and `python3` on the host (`TBD` on shared hosting); if
+`python3` is missing, use the §5 curl check plus an `/admin` spot check.
+
+## 8. Build hook
+
+Create a Cloudflare Pages deploy hook (`../croix/DEPLOY-CLOUDFLARE.md`), set
+`CROIX_BUILD_HOOK` to its URL in `.env`, then verify:
+
+```sh
+vendor/bin/sake tasks:trigger-build
+```
+
+Success prints `Build hook triggered (HTTP 200).`; the task exits non-zero when
+the hook is missing or unreachable. Publishing pages, publishing owned
+repeaters, saving SiteConfig, and editing navigation then queue a POST after a
+60 second debounce. Failures are logged, never thrown, so a broken hook cannot
+block publishing.
+
+## 9. noindex and hardening
+
+Add this to `public/.htaccess` (Apache/LiteSpeed):
+
+```apache
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+</IfModule>
+```
+
+The file is tracked in git: commit the change so a later upload does not drop
+it. A docroot `robots.txt` with `Disallow: /` is optional; the header also
+covers `/admin`. Also confirm `SS_ENVIRONMENT_TYPE` is `live`, `public/.htaccess`
+still denies the vendor directory, `.env`, composer files, and logs, and `app/`
+and `.env` are not web-reachable.
+
+## 10. Redeploy and rollback
+
+Redeploy: back up the database (hPanel → Databases → phpMyAdmin → Export) and
+the project directory, upload the new files while keeping `.env` and
+`public/assets`, then re-run:
+
+```sh
+composer install --no-dev --optimize-autoloader   # only if composer.lock changed
+vendor/bin/sake db:build --no-interaction
+vendor/bin/sake graphql:build --schema=default
+vendor/bin/sake tasks:seed-croix-content --no-interaction
+```
+
+Rollback: empty `CROIX_BUILD_HOOK`; restore the previous project directory and
+`vendor/`; restore the database export if schema or content changed (there is no
+migration rollback); re-run `db:build --no-interaction` and
+`graphql:build --schema=default`; re-check §5 and `/admin`; then restore
+`CROIX_BUILD_HOOK` and fire `vendor/bin/sake tasks:trigger-build`.
+
+Keep one previous archive and a database export per release; release tooling is
+`TBD`.
