@@ -131,7 +131,8 @@ models:
           Meta: true
           ImageAlt: true
           SortOrder: true
-          Image: true
+          Image:
+            resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
       WorkEyebrow: true
       WorkTitle: true
       WorkIntro: true
@@ -216,7 +217,8 @@ models:
           Alt: true
           Caption: true
           SortOrder: true
-          Image: true
+          Image:
+            resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
       OGImage:
         resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
 
@@ -228,7 +230,8 @@ models:
       Meta: true
       ImageAlt: true
       SortOrder: true
-      Image: true
+      Image:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
 
   App\Models\StatItem:
     fields:
@@ -248,7 +251,8 @@ models:
       Alt: true
       Caption: true
       SortOrder: true
-      Image: true
+      Image:
+        resolver: ['App\GraphQL\Resolver\ImageResolver', 'resolveHasOneImage']
 
 queries:
   siteSettings:

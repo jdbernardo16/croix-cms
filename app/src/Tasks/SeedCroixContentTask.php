@@ -9,6 +9,7 @@ use App\Models\StatItem;
 use App\Models\StepItem;
 use App\PageTypes\HomePage;
 use App\PageTypes\ProjectPage;
+use Page;
 use RuntimeException;
 use SilverStripe\Assets\Image;
 use SilverStripe\CMS\Model\SiteTree;
@@ -360,19 +361,36 @@ class SeedCroixContentTask extends BuildTask
         $created = 0;
         $updated = 0;
         $pageIsNew = false;
+        $adopted = false;
 
         if (!$page) {
-            $defaultHome = SiteTree::get()->filter('URLSegment', $urlSegment)->first();
+            $candidate = SiteTree::get()->filter('URLSegment', $urlSegment)->first();
 
-            if ($defaultHome && !$defaultHome instanceof HomePage) {
-                // Adopt the default CMS home page instead of leaving the site
-                // root occupied by a boilerplate Page.
-                $page = $defaultHome->newClassInstance(HomePage::class);
+            // Only adopt the untouched CMS default home page. Reclassifying
+            // any other page type (or a child page) would orphan its own table
+            // data, so those cases fall through to a new HomePage.
+            $canAdopt = $candidate
+                && get_class($candidate) === Page::class
+                && (int) $candidate->ParentID === 0
+                && $candidate->isHomePage();
+
+            if ($canAdopt) {
+                $page = $candidate->newClassInstance(HomePage::class);
+                $adopted = true;
             } else {
                 $page = HomePage::create();
                 $page->URLSegment = $urlSegment;
                 $page->ParentID = 0;
                 $pageIsNew = true;
+
+                if ($candidate) {
+                    $output->writeln(sprintf(
+                        '  <comment>Not adopting %s "%s" at /%s; creating a new HomePage.</comment>',
+                        get_class($candidate),
+                        $candidate->Title,
+                        $urlSegment
+                    ));
+                }
             }
         }
 
@@ -393,13 +411,15 @@ class SeedCroixContentTask extends BuildTask
             }
         }
 
-        if ($pageIsNew || $changed > 0) {
+        // Adoption changes the class name, which must be written even when
+        // every seed field already matches the existing record.
+        if ($pageIsNew || $adopted || $changed > 0) {
             $page->write();
         }
 
         if ($pageIsNew) {
             $created++;
-        } elseif ($changed > 0) {
+        } elseif ($adopted || $changed > 0) {
             $updated++;
         }
 
@@ -452,7 +472,7 @@ class SeedCroixContentTask extends BuildTask
 
         $output->writeln(sprintf(
             '  HomePage: %s',
-            $pageIsNew ? 'created' : ($changed > 0 ? 'updated' : 'unchanged')
+            $pageIsNew ? 'created' : ($adopted ? 'adopted' : ($changed > 0 ? 'updated' : 'unchanged'))
         ));
 
         return [$created, $updated];
