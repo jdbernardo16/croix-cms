@@ -62,10 +62,10 @@ Point the subdomain's document root at the `public/` directory. Everything else
 project to `public_html/cms/` and set the document root to
 `public_html/cms/public`. That exact pair is the only supported restricted
 layout. `.env` and `vendor/` then sit in `public_html/cms/`, which the main
-domain can serve at `/cms/...`. Either keep them above `public_html` and adjust
-the app paths (`TBD`), or add explicit deny rules for `/cms/.env`,
-`/cms/vendor/*`, and `/cms/composer.*`, then verify each with `curl -I` returns
-403/404 before going live.
+domain may serve at `/cms/...` if the root rewrite is absent or overridden.
+Either keep them above `public_html` and adjust the app paths (`TBD`), or add
+explicit deny rules for `/cms/.env`, `/cms/vendor/*`, and `/cms/composer.*`,
+then verify each with `curl -I` returns 403/404 before going live.
 
 Do not point the docroot at the project root. The committed root `.htaccess`
 only rewrites into `public/` for local convenience; it is not a security

@@ -140,16 +140,25 @@ The task exits non-zero when the hook is unset or unreachable.
 seed that must report `0 created, 0 updated`, schema build, every top-level
 query, and that the public schema exposes no mutations.
 
-**Data safety:** the script runs `db:build --flush` and the seed, so it writes
-to whichever site it points at. Never run it against production without a fresh
-database backup; the seed re-applies every seed-owned field, which overwrites
-editor changes to those fields and may republish seed-owned pages. Run it
-before editors take over, or against a staging database.
+**Data safety:** the `sake` steps (`db:build`, seed, `graphql:build`) use the
+database in `.env`; the HTTP assertions use `SMOKE_BASE_URL`. On the server,
+both point at the live database. Never run the server-side form against
+production without a fresh database backup; the seed re-applies every
+seed-owned field, which overwrites editor changes to those fields and may
+republish seed-owned pages. Run it before editors take over, or against a
+staging database.
 
 ```sh
+# Legacy project-root server only (prefixed /public URLs)
 scripts/smoke.sh
-SMOKE_BASE_URL=http://localhost:8000 scripts/smoke.sh
-SMOKE_BASE_URL=https://cms.croixlighting.com.ph scripts/smoke.sh   # staging only
+
+# Docroot server (php -S localhost:8000 -t public)
+SMOKE_BASE_URL=http://localhost:8000 \
+  SMOKE_GRAPHQL_URL=http://localhost:8000/graphql scripts/smoke.sh
+
+# Production, before editors take over — back up the database first
+SMOKE_BASE_URL=https://cms.croixlighting.com.ph \
+  SMOKE_GRAPHQL_URL=https://cms.croixlighting.com.ph/graphql scripts/smoke.sh
 ```
 
 Needs `curl`, `python3`, and a running site. Assertions live in
