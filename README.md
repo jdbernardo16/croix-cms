@@ -28,19 +28,26 @@ before the first `db:build` or no admin is created. `graphql:build` writes
 Re-run both (with `--flush` after class or config changes) whenever the model
 configuration changes.
 
-Serve it locally from the project root:
+Serve it locally with `public/` as the document root:
 
 ```sh
-php -S localhost:8000
+php -S localhost:8000 -t public
 ```
 
-Everything then lives under `/public/`:
+Everything then lives at the site root:
 
 | URL | Purpose |
 | --- | --- |
-| `http://localhost:8000/public/admin` | CMS admin |
-| `http://localhost:8000/public/graphql` | GraphQL API |
-| `http://localhost:8000/public/assets/Uploads/Seed/beam-wall.jpg` | an uploaded image (example) |
+| `http://localhost:8000/admin` | CMS admin |
+| `http://localhost:8000/graphql` | GraphQL API |
+| `http://localhost:8000/assets/Uploads/Seed/beam-wall.jpg` | an uploaded image (example) |
+
+Serving `public/` keeps the project root — `.env`, `.git/`, `composer.json`,
+`vendor/` — off HTTP. An older local setup ran `php -S localhost:8000` from the
+project root and prefixed every URL with `/public/`; that exposes the project
+root over HTTP, so do not use it. `scripts/smoke.sh` defaults to
+`http://localhost:8000/public`, so with this server use
+`SMOKE_BASE_URL=http://localhost:8000 scripts/smoke.sh`.
 
 A local `.env` may also be copied from the workspace root (`cp ../.env .env`).
 
@@ -68,7 +75,7 @@ content. Records match on stable keys:
 | Legal pages | `SeedKey`, falling back to `URLSegment`; the URL segment is restored from the seed |
 | Projects | `SeedKey`, falling back to `URLSegment`; project slugs stay editor-controlled |
 | Repeaters | Owning page plus `SeedKey` |
-| Navigation links | SiteConfig plus `SeedKey` (derived from the link URL) |
+| Navigation links | SiteConfig plus `SeedKey` (derived from the link URL, with a `Label` fallback for existing rows) |
 | Images | Destination filename under `Uploads/Seed/` |
 
 Image paths are validated before import: absolute paths, `..` segments, and
@@ -113,8 +120,9 @@ configuration warning. Empty means no requests.
 
 A queued trigger sends `POST {"source":"croix-cms","event":"publish"}`;
 `event` is `publish`, `unpublish`, `siteconfig`, or `navitem`. Page and repeater
-publishes, SiteConfig saves, and nav edits queue it; a 60 second debounce
-collapses a batch into one build. Delivery runs after the response where
+publishes, SiteConfig saves, and nav edits queue it; a 60 second leading-edge
+debounce (the first event fires, later events in the window are collapsed)
+keeps a batch to one build. Delivery runs after the response where
 `fastcgi_finish_request()` exists, and failures are logged, never thrown, so a
 broken hook cannot block publishing.
 
@@ -132,9 +140,16 @@ The task exits non-zero when the hook is unset or unreachable.
 seed that must report `0 created, 0 updated`, schema build, every top-level
 query, and that the public schema exposes no mutations.
 
+**Data safety:** the script runs `db:build --flush` and the seed, so it writes
+to whichever site it points at. Never run it against production without a fresh
+database backup; the seed re-applies every seed-owned field, which overwrites
+editor changes to those fields and may republish seed-owned pages. Run it
+before editors take over, or against a staging database.
+
 ```sh
 scripts/smoke.sh
-SMOKE_BASE_URL=https://cms.croixlighting.com.ph scripts/smoke.sh
+SMOKE_BASE_URL=http://localhost:8000 scripts/smoke.sh
+SMOKE_BASE_URL=https://cms.croixlighting.com.ph scripts/smoke.sh   # staging only
 ```
 
 Needs `curl`, `python3`, and a running site. Assertions live in
@@ -142,10 +157,14 @@ Needs `curl`, `python3`, and a running site. Assertions live in
 
 ## Deploying
 
-Production is Hostinger: subdomain, PHP 8.3+, docroot `public/`, MySQL,
-`.env` outside the docroot, CLI-only seeding, publish hook, SSL, noindex.
-Full runbook and rollback: `DEPLOY.md`. The public site deploys separately —
-see `../croix/DEPLOY-CLOUDFLARE.md`.
+Production is Hostinger on `cms.croixlighting.com.ph` (assumed hostname):
+PHP 8.3+, docroot `public/`, MySQL, `.env` outside the docroot, CLI-only
+seeding, publish hook, SSL, noindex.
+
+Deploy in order: CMS with `CROIX_BUILD_HOOK` empty → seed and smoke-check →
+Cloudflare Pages project → set `CROIX_BUILD_HOOK` and fire
+`vendor/bin/sake tasks:trigger-build`. Full runbook and rollback: `DEPLOY.md`.
+The public site deploys separately — see `../croix/DEPLOY-CLOUDFLARE.md`.
 
 ## Layout
 
