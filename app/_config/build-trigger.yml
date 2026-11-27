@@ -41,6 +41,12 @@ App\Models\ModelCard:
   extensions:
     - App\Extensions\BuildTriggerExtension
 
+# NavItem is not versioned and is edited in its own GridField detail form, so
+# SiteConfig's onAfterWrite does not fire when a link is saved or deleted.
+App\Models\NavItem:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
+
 App\Models\Principle:
   extensions:
     - App\Extensions\BuildTriggerExtension

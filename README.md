@@ -115,12 +115,19 @@ A queued trigger sends a `POST` with a small JSON body:
 { "source": "croix-cms", "event": "publish" }
 ```
 
+`event` is `publish`, `unpublish`, `siteconfig`, or `navitem`.
+
 Delivery rules:
 
-- Publishing or unpublishing a page, saving `SiteConfig`, or publishing a
-  versioned repeater (`TeamMember`, `GalleryImage`, and the other owned models)
-  queues the hook. It runs in `register_shutdown_function` after the publish has
+- Publishing or unpublishing a page, publishing a versioned repeater
+  (`TeamMember`, `GalleryImage`, and the other owned models), saving
+  `SiteConfig`, or saving/deleting a navigation item queues the hook.
+  Navigation items are not versioned and save in their own grid-field form, so
+  their writes are handled directly rather than through the parent `SiteConfig`.
+- The hook runs in `register_shutdown_function` after the publish has
   completed, so the publish itself is never delayed by the build service.
+  Multiple events in one request (for example a nav item and its parent
+  `SiteConfig`) still produce one POST.
 - Where the SAPI exposes `fastcgi_finish_request()` (PHP-FPM), the response is
   flushed to the client before the hook runs. On SAPIs without a
   finish-request API (CLI, Apache mod_php) the worker remains busy until the

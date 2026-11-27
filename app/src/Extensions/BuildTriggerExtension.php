@@ -3,11 +3,12 @@
 namespace App\Extensions;
 
 use App\CMS\BuildTrigger;
+use App\Models\NavItem;
 use SilverStripe\Core\Extension;
 use SilverStripe\SiteConfig\SiteConfig;
 
 /**
- * Requests a static-site rebuild when published content changes.
+ * Requests a static-site rebuild when public content changes.
  */
 class BuildTriggerExtension extends Extension
 {
@@ -25,7 +26,8 @@ class BuildTriggerExtension extends Extension
     }
 
     /**
-     * SiteConfig is not versioned, so its changes are saved rather than published.
+     * SiteConfig and its non-versioned NavItem children are saved rather than
+     * published, so their writes are the public change event.
      *
      * @param mixed $dummy Unused hook argument passed by DataObject.
      */
@@ -33,6 +35,22 @@ class BuildTriggerExtension extends Extension
     {
         if ($this->owner instanceof SiteConfig) {
             BuildTrigger::queue('siteconfig');
+
+            return;
+        }
+
+        if ($this->owner instanceof NavItem) {
+            BuildTrigger::queue('navitem');
+        }
+    }
+
+    /**
+     * Removing a nav item changes the live navigation just like saving it.
+     */
+    public function onAfterDelete(): void
+    {
+        if ($this->owner instanceof NavItem) {
+            BuildTrigger::queue('navitem');
         }
     }
 }
