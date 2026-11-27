@@ -49,4 +49,38 @@ class NavItem extends DataObject
 
         return $fields;
     }
+
+    public function canView($member = null)
+    {
+        return $this->getOwningSiteConfig()->canView($member);
+    }
+
+    public function canEdit($member = null)
+    {
+        return $this->getOwningSiteConfig()->canEdit($member);
+    }
+
+    public function canCreate($member = null, $context = [])
+    {
+        return $this->getOwningSiteConfig()->canEdit($member);
+    }
+
+    public function canDelete($member = null)
+    {
+        return $this->getOwningSiteConfig()->canEdit($member);
+    }
+
+    /**
+     * Navigation permissions follow the SiteConfig they belong to, so editors
+     * with EDIT_SITECONFIG can manage links without full ADMIN rights. Unsaved
+     * records (e.g. the add-new singleton) fall back to the current SiteConfig.
+     */
+    private function getOwningSiteConfig(): SiteConfig
+    {
+        $siteConfig = $this->SiteConfig();
+
+        return $siteConfig && $siteConfig->exists()
+            ? $siteConfig
+            : SiteConfig::current_site_config();
+    }
 }

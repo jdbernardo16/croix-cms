@@ -57,14 +57,20 @@ class SeedCroixContentTask extends BuildTask
     {
         try {
             $seed = $this->loadSeedFiles();
+
+            if (!array_key_exists('settings', $seed)) {
+                throw new RuntimeException(sprintf(
+                    'Required seed file %s/settings.json is missing.',
+                    self::SEED_DIR
+                ));
+            }
+
             $created = 0;
             $updated = 0;
 
-            if (isset($seed['settings'])) {
-                [$settingsUpdated, $navCreated, $navUpdated] = $this->seedSettings($seed['settings'], $output);
-                $created += $navCreated;
-                $updated += $settingsUpdated + $navUpdated;
-            }
+            [$settingsUpdated, $navCreated, $navUpdated] = $this->seedSettings($seed['settings'], $output);
+            $created += $navCreated;
+            $updated += $settingsUpdated + $navUpdated;
 
             $output->writeln('');
             $output->writeln(sprintf('<info>Seed complete: %d created, %d updated.</info>', $created, $updated));
