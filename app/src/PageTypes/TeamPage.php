@@ -3,6 +3,7 @@
 namespace App\PageTypes;
 
 use App\CMS\FieldFactory;
+use App\CMS\SeedFolders;
 use App\Models\BenchGroup;
 use App\Models\TeamMember;
 use Page;
@@ -160,7 +161,7 @@ class TeamPage extends Page
             TextField::create('MetaTitle', $this->fieldLabel('MetaTitle')),
             TextareaField::create('MetaDescription', 'Meta description')->setRows(3),
             UploadField::create('OGImage', 'Social sharing image')
-                ->setFolderName('Uploads/Seed/Team')
+                ->setFolderName(SeedFolders::TEAM)
                 ->setAllowedExtensions(['jpg', 'jpeg', 'png', 'webp']),
         ]);
 

@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\OwnedByPage;
 use App\PageTypes\HomePage;
 use App\PageTypes\WorkPage;
 use Page;
 use SilverStripe\ORM\DataObject;
-use SilverStripe\Security\Permission;
 use SilverStripe\Versioned\Versioned;
 
 /**
@@ -14,6 +14,8 @@ use SilverStripe\Versioned\Versioned;
  */
 class StatItem extends DataObject
 {
+    use OwnedByPage;
+
     private static $db = [
         'SeedKey' => 'Varchar(100)',
         'Value' => 'Varchar(50)',
@@ -54,30 +56,6 @@ class StatItem extends DataObject
         $fields->removeByName(['HomePageID', 'WorkPageID', 'SeedKey']);
 
         return $fields;
-    }
-
-    public function canView($member = null)
-    {
-        return $this->getOwningPage()?->canView($member)
-            ?? Permission::check('CMS_ACCESS_CMSMain', 'any', $member);
-    }
-
-    public function canEdit($member = null)
-    {
-        return $this->getOwningPage()?->canEdit($member)
-            ?? Permission::check('CMS_ACCESS_CMSMain', 'any', $member);
-    }
-
-    public function canCreate($member = null, $context = [])
-    {
-        return $this->getOwningPage()?->canEdit($member)
-            ?? Permission::check('CMS_ACCESS_CMSMain', 'any', $member);
-    }
-
-    public function canDelete($member = null)
-    {
-        return $this->getOwningPage()?->canEdit($member)
-            ?? Permission::check('CMS_ACCESS_CMSMain', 'any', $member);
     }
 
     /**

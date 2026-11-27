@@ -2,6 +2,7 @@
 
 namespace App\PageTypes;
 
+use App\CMS\SeedFolders;
 use Page;
 use SilverStripe\AssetAdmin\Forms\UploadField;
 use SilverStripe\Assets\Image;
@@ -22,6 +23,8 @@ class LegalPage extends Page
     private static $table_name = 'App_PageTypes_LegalPage';
 
     private static $db = [
+        // Stable identity for seed-managed documents; hidden from the CMS.
+        'SeedKey' => 'Varchar(100)',
         'MetaTitle' => 'Varchar(255)',
 
         // Hero
@@ -65,7 +68,7 @@ class LegalPage extends Page
         $fields = parent::getCMSFields();
 
         // The document body stays as rich text; the rest is typed fields.
-        $fields->removeByName(['Metadata', 'OGImage']);
+        $fields->removeByName(['Metadata', 'OGImage', 'SeedKey']);
 
         $fields->addFieldToTab(
             'Root.Main',
@@ -83,7 +86,7 @@ class LegalPage extends Page
             TextField::create('MetaTitle', $this->fieldLabel('MetaTitle')),
             TextareaField::create('MetaDescription', 'Meta description')->setRows(3),
             UploadField::create('OGImage', 'Social sharing image')
-                ->setFolderName('Uploads/Seed/Legal')
+                ->setFolderName(SeedFolders::LEGAL)
                 ->setAllowedExtensions(['jpg', 'jpeg', 'png', 'webp']),
         ]);
 

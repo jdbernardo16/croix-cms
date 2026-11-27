@@ -3,6 +3,7 @@
 namespace App\PageTypes;
 
 use App\CMS\FieldFactory;
+use App\CMS\SeedFolders;
 use App\Models\GalleryImage;
 use Page;
 use SilverStripe\AssetAdmin\Forms\UploadField;
@@ -54,6 +55,8 @@ class ProjectPage extends Page
     ];
 
     private static $db = [
+        // Stable identity for seed-managed projects; hidden from the CMS.
+        'SeedKey' => 'Varchar(100)',
         'Location' => 'Varchar(255)',
         'Sector' => 'Varchar(50)',
         'Collaborator' => 'Varchar(255)',
@@ -152,13 +155,13 @@ class ProjectPage extends Page
         $fields = parent::getCMSFields();
 
         // Every part of this page is a typed field; no free-form content.
-        $fields->removeByName(['Content', 'Metadata']);
+        $fields->removeByName(['Content', 'Metadata', 'SeedKey']);
 
         // Replace the scaffolded upload field so seed assets keep a known folder.
         $fields->replaceField(
             'HeroImage',
             UploadField::create('HeroImage', 'Hero image')
-                ->setFolderName('Uploads/Seed/Projects')
+                ->setFolderName(SeedFolders::PROJECTS)
                 ->setAllowedExtensions(['jpg', 'jpeg', 'png', 'webp'])
         );
 
@@ -196,7 +199,7 @@ class ProjectPage extends Page
             TextField::create('MetaTitle', $this->fieldLabel('MetaTitle')),
             TextareaField::create('MetaDescription', 'Meta description')->setRows(3),
             UploadField::create('OGImage', 'Social sharing image')
-                ->setFolderName('Uploads/Seed/Projects')
+                ->setFolderName(SeedFolders::PROJECTS)
                 ->setAllowedExtensions(['jpg', 'jpeg', 'png', 'webp']),
         ]);
 

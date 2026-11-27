@@ -3,6 +3,7 @@
 namespace App\PageTypes;
 
 use App\CMS\FieldFactory;
+use App\CMS\SeedFolders;
 use App\Models\DisciplineCard;
 use App\Models\StatItem;
 use App\Models\StepItem;
@@ -212,7 +213,7 @@ class HomePage extends Page
             $fields->replaceField(
                 $name,
                 UploadField::create($name, $label)
-                    ->setFolderName('Uploads/Seed/Home')
+                    ->setFolderName(SeedFolders::HOME)
                     ->setAllowedExtensions(['jpg', 'jpeg', 'png', 'webp'])
             );
         }
@@ -316,7 +317,7 @@ class HomePage extends Page
             TextField::create('MetaTitle', $this->fieldLabel('MetaTitle')),
             TextareaField::create('MetaDescription', 'Meta description')->setRows(3),
             UploadField::create('OGImage', 'Social sharing image')
-                ->setFolderName('Uploads/Seed/Home')
+                ->setFolderName(SeedFolders::HOME)
                 ->setAllowedExtensions(['jpg', 'jpeg', 'png', 'webp']),
         ]);
 

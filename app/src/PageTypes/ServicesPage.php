@@ -3,6 +3,7 @@
 namespace App\PageTypes;
 
 use App\CMS\FieldFactory;
+use App\CMS\SeedFolders;
 use App\Models\Audience;
 use App\Models\ServicePackage;
 use App\Models\ServicePhase;
@@ -222,7 +223,7 @@ class ServicesPage extends Page
             TextField::create('MetaTitle', $this->fieldLabel('MetaTitle')),
             TextareaField::create('MetaDescription', 'Meta description')->setRows(3),
             UploadField::create('OGImage', 'Social sharing image')
-                ->setFolderName('Uploads/Seed/Services')
+                ->setFolderName(SeedFolders::SERVICES)
                 ->setAllowedExtensions(['jpg', 'jpeg', 'png', 'webp']),
         ]);
 

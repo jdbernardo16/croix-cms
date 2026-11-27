@@ -3,6 +3,7 @@
 namespace App\PageTypes;
 
 use App\CMS\FieldFactory;
+use App\CMS\SeedFolders;
 use App\Models\ContactStep;
 use Page;
 use SilverStripe\AssetAdmin\Forms\UploadField;
@@ -153,7 +154,7 @@ class ContactPage extends Page
             TextField::create('MetaTitle', $this->fieldLabel('MetaTitle')),
             TextareaField::create('MetaDescription', 'Meta description')->setRows(3),
             UploadField::create('OGImage', 'Social sharing image')
-                ->setFolderName('Uploads/Seed/Contact')
+                ->setFolderName(SeedFolders::CONTACT)
                 ->setAllowedExtensions(['jpg', 'jpeg', 'png', 'webp']),
         ]);
 

@@ -3,6 +3,7 @@
 namespace App\PageTypes;
 
 use App\CMS\FieldFactory;
+use App\CMS\SeedFolders;
 use App\Models\ModelCard;
 use App\Models\Principle;
 use App\Models\TimelineItem;
@@ -164,7 +165,7 @@ class StudioPage extends Page
             TextareaField::create('WhoLead', $this->fieldLabel('WhoLead'))->setRows(3),
             TextareaField::create('WhoParagraphs', $this->fieldLabel('WhoParagraphs'))->setRows(6),
             UploadField::create('WhoImage', 'Who-we-are image')
-                ->setFolderName('Uploads/Seed/Studio')
+                ->setFolderName(SeedFolders::STUDIO)
                 ->setAllowedExtensions(['jpg', 'jpeg', 'png', 'webp']),
             TextField::create('WhoImageAlt', $this->fieldLabel('WhoImageAlt')),
             TextField::create('WhoImageCaptionLeft', $this->fieldLabel('WhoImageCaptionLeft')),
@@ -234,7 +235,7 @@ class StudioPage extends Page
             TextField::create('MetaTitle', $this->fieldLabel('MetaTitle')),
             TextareaField::create('MetaDescription', 'Meta description')->setRows(3),
             UploadField::create('OGImage', 'Social sharing image')
-                ->setFolderName('Uploads/Seed/Studio')
+                ->setFolderName(SeedFolders::STUDIO)
                 ->setAllowedExtensions(['jpg', 'jpeg', 'png', 'webp']),
         ]);
 

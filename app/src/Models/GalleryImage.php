@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
+use App\CMS\SeedFolders;
+use App\Models\Concerns\OwnedByPage;
 use App\PageTypes\ProjectPage;
 use SilverStripe\AssetAdmin\Forms\UploadField;
 use SilverStripe\Assets\Image;
 use SilverStripe\ORM\DataObject;
-use SilverStripe\Security\Permission;
 use SilverStripe\Versioned\Versioned;
 
 /**
@@ -14,6 +15,8 @@ use SilverStripe\Versioned\Versioned;
  */
 class GalleryImage extends DataObject
 {
+    use OwnedByPage;
+
     private static $db = [
         'SeedKey' => 'Varchar(100)',
         'Alt' => 'Varchar(255)',
@@ -60,35 +63,11 @@ class GalleryImage extends DataObject
         $fields->replaceField(
             'Image',
             UploadField::create('Image', 'Image')
-                ->setFolderName('Uploads/Seed/Projects')
+                ->setFolderName(SeedFolders::PROJECTS)
                 ->setAllowedExtensions(['jpg', 'jpeg', 'png', 'webp'])
         );
 
         return $fields;
-    }
-
-    public function canView($member = null)
-    {
-        return $this->getOwningPage()?->canView($member)
-            ?? Permission::check('CMS_ACCESS_CMSMain', 'any', $member);
-    }
-
-    public function canEdit($member = null)
-    {
-        return $this->getOwningPage()?->canEdit($member)
-            ?? Permission::check('CMS_ACCESS_CMSMain', 'any', $member);
-    }
-
-    public function canCreate($member = null, $context = [])
-    {
-        return $this->getOwningPage()?->canEdit($member)
-            ?? Permission::check('CMS_ACCESS_CMSMain', 'any', $member);
-    }
-
-    public function canDelete($member = null)
-    {
-        return $this->getOwningPage()?->canEdit($member)
-            ?? Permission::check('CMS_ACCESS_CMSMain', 'any', $member);
     }
 
     /**
