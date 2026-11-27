@@ -1,0 +1,36 @@
+models:
+  SilverStripe\SiteConfig\SiteConfig:
+    fields:
+      SiteName: true
+      Tagline: true
+      Email: true
+      Phone: true
+      ManilaAddress: true
+      MilanStudio: true
+      MilanCountry: true
+      ManilaCoordinates: true
+      MilanCoordinates: true
+      Edition: true
+      Copyright: true
+      ResponseTime: true
+      NavItems:
+        # Nested ordered lists are consumed as plain arrays by the Nuxt build.
+        # The public schema is read-only, so CMS view permissions must not hide
+        # them from the anonymous build client.
+        plugins:
+          paginateList: false
+          filter: false
+          sort: false
+          canView: false
+        fields:
+          Label: true
+          URL: true
+          SortOrder: true
+          ShowInFooter: true
+
+queries:
+  siteSettings:
+    type: SiteConfig
+    resolver: ['App\GraphQL\Resolver\SiteResolver', 'resolveSiteSettings']
+
+types: {}

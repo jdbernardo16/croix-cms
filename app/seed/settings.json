@@ -1,0 +1,48 @@
+{
+  "SiteName": "CROIX Lighting Design Studio",
+  "Tagline": "Light, resolved.",
+  "FooterIntro": "Turnkey lighting design, photometric engineering, and control systems. Milanese design leadership with Manila engineering and on-site delivery.",
+  "Email": "info@croixlighting.com.ph",
+  "Phone": "+63 969 222 8111",
+  "ManilaAddress": "Werco Arcade Lot 18,\nDr. A. Santos Ave., San Antonio 1,\nParañaque City 1715, PH",
+  "MilanStudio": "LUMEA Collective",
+  "MilanCountry": "Milan, Italy",
+  "ManilaCoordinates": "14.48°N 121.02°E",
+  "MilanCoordinates": "45.46°N 9.19°E",
+  "Edition": "2026",
+  "Copyright": "© 2026 CROIX Lighting Design Studio",
+  "ResponseTime": "Within a few days",
+  "DefaultMetaDescription": "CROIX Lighting Design Studio — architectural lighting, photometric engineering, and control systems. Milan design leadership, Manila delivery.",
+  "NavItems": [
+    {
+      "Label": "Work",
+      "URL": "/work",
+      "SortOrder": 1,
+      "ShowInFooter": true
+    },
+    {
+      "Label": "Services",
+      "URL": "/services",
+      "SortOrder": 2,
+      "ShowInFooter": true
+    },
+    {
+      "Label": "Studio",
+      "URL": "/studio",
+      "SortOrder": 3,
+      "ShowInFooter": true
+    },
+    {
+      "Label": "Team",
+      "URL": "/studio/team",
+      "SortOrder": 4,
+      "ShowInFooter": true
+    },
+    {
+      "Label": "Contact",
+      "URL": "/contact",
+      "SortOrder": 5,
+      "ShowInFooter": true
+    }
+  ]
+}

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "693254508a9dc25930354f7869998493",
+    "content-hash": "20c6a7d205941620bd9114c69249b28c",
     "packages": [
         {
             "name": "composer/ca-bundle",
@@ -2774,6 +2774,53 @@
             "time": "2026-08-24T02:25:51+00:00"
         },
         {
+            "name": "silverstripe/event-dispatcher",
+            "version": "2.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/silverstripe/silverstripe-event-dispatcher.git",
+                "reference": "fe14ff0f0d2c14a83dfea070aa07886c8ec72c63"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/silverstripe/silverstripe-event-dispatcher/zipball/fe14ff0f0d2c14a83dfea070aa07886c8ec72c63",
+                "reference": "fe14ff0f0d2c14a83dfea070aa07886c8ec72c63",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.3",
+                "psr/event-dispatcher": "^1.0",
+                "silverstripe/framework": "^6",
+                "symfony/event-dispatcher": "^7.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^11.3",
+                "squizlabs/php_codesniffer": "^3.7"
+            },
+            "type": "silverstripe-vendormodule",
+            "autoload": {
+                "psr-4": {
+                    "SilverStripe\\EventDispatcher\\": "src/",
+                    "SilverStripe\\EventDispatcher\\Tests\\": "tests/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "Publish and subscribe to events in Silverstripe CMS or your Silverstripe application",
+            "keywords": [
+                "cms",
+                "events",
+                "silverstripe"
+            ],
+            "support": {
+                "issues": "https://github.com/silverstripe/silverstripe-event-dispatcher/issues",
+                "source": "https://github.com/silverstripe/silverstripe-event-dispatcher/tree/2.0.0"
+            },
+            "time": "2024-12-09T20:49:01+00:00"
+        },
+        {
             "name": "silverstripe/framework",
             "version": "6.3.10",
             "source": {
@@ -2922,6 +2969,61 @@
                 "source": "https://github.com/silverstripe/silverstripe-framework/tree/6.3.10"
             },
             "time": "2026-11-23T21:14:03+00:00"
+        },
+        {
+            "name": "silverstripe/graphql",
+            "version": "6.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/silverstripe/silverstripe-graphql.git",
+                "reference": "0bface98ecb73d1a9a52448bcfb929ac25415b30"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/silverstripe/silverstripe-graphql/zipball/0bface98ecb73d1a9a52448bcfb929ac25415b30",
+                "reference": "0bface98ecb73d1a9a52448bcfb929ac25415b30",
+                "shasum": ""
+            },
+            "require": {
+                "guzzlehttp/guzzle": "^7.9",
+                "guzzlehttp/psr7": "^2.7",
+                "m1/env": "^2.2.0",
+                "php": "^8.3",
+                "silverstripe/event-dispatcher": "^2",
+                "silverstripe/framework": "^6.1",
+                "webonyx/graphql-php": "^15.19"
+            },
+            "require-dev": {
+                "dnadesign/silverstripe-elemental": "^6",
+                "phpstan/extension-installer": "^1.3",
+                "silverstripe/asset-admin": "^3",
+                "silverstripe/frameworktest": "^2",
+                "silverstripe/recipe-testing": "^4",
+                "silverstripe/standards": "^1",
+                "silverstripe/versioned-admin": "^3",
+                "squizlabs/php_codesniffer": "^3.7"
+            },
+            "suggest": {
+                "silverstripe/assets": "Allows schema to be cached in the filesystem.",
+                "silverstripe/graphql-devtools": "Adds in-browser tools for testing and debugging GraphQL queries"
+            },
+            "type": "silverstripe-vendormodule",
+            "autoload": {
+                "psr-4": {
+                    "SilverStripe\\GraphQL\\": "src/",
+                    "SilverStripe\\GraphQL\\Tests\\": "tests/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "GraphQL server for SilverStripe models and other data",
+            "support": {
+                "issues": "https://github.com/silverstripe/silverstripe-graphql/issues",
+                "source": "https://github.com/silverstripe/silverstripe-graphql/tree/6.1.1"
+            },
+            "time": "2026-03-22T23:29:21+00:00"
         },
         {
             "name": "silverstripe/htmleditor-tinymce",
@@ -6257,6 +6359,86 @@
                 }
             ],
             "time": "2026-11-16T12:32:16+00:00"
+        },
+        {
+            "name": "webonyx/graphql-php",
+            "version": "v15.39.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/webonyx/graphql-php.git",
+                "reference": "efa6b239d48f9ebe37ac0407d04a091b3685a869"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/efa6b239d48f9ebe37ac0407d04a091b3685a869",
+                "reference": "efa6b239d48f9ebe37ac0407d04a091b3685a869",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "ext-mbstring": "*",
+                "php": "^7.4 || ^8"
+            },
+            "require-dev": {
+                "amphp/amp": "^2.6 || ^3",
+                "amphp/http-server": "^2.1 || ^3",
+                "dms/phpunit-arraysubset-asserts": "dev-master",
+                "ergebnis/composer-normalize": "^2.28",
+                "friendsofphp/php-cs-fixer": "3.95.27",
+                "mll-lab/php-cs-fixer-config": "5.13.0",
+                "nyholm/psr7": "^1.5",
+                "phpbench/phpbench": "^1.2",
+                "phpstan/extension-installer": "^1.1",
+                "phpstan/phpstan": "2.2.17",
+                "phpstan/phpstan-phpunit": "2.0.21",
+                "phpstan/phpstan-strict-rules": "2.0.12",
+                "phpunit/phpunit": "^9.5 || ^10.5.21 || ^11",
+                "psr/http-message": "^1 || ^2",
+                "react/http": "^1.6",
+                "react/promise": "^2.0 || ^3.0",
+                "rector/rector": "^2.0",
+                "symfony/polyfill-php81": "^1.23",
+                "symfony/var-exporter": "^5 || ^6 || ^7 || ^8",
+                "thecodingmachine/safe": "^1.3 || ^2 || ^3",
+                "ticketswap/phpstan-error-formatter": "1.3.0"
+            },
+            "suggest": {
+                "amphp/amp": "To leverage async resolving on AMPHP platform (v3 with AmpFutureAdapter, v2 with AmpPromiseAdapter)",
+                "amphp/http-server": "To leverage async resolving with webserver on AMPHP platform",
+                "psr/http-message": "To use standard GraphQL server",
+                "react/promise": "To leverage async resolving on React PHP platform"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "GraphQL\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "A PHP port of GraphQL reference implementation",
+            "homepage": "https://github.com/webonyx/graphql-php",
+            "keywords": [
+                "api",
+                "graphql"
+            ],
+            "support": {
+                "issues": "https://github.com/webonyx/graphql-php/issues",
+                "source": "https://github.com/webonyx/graphql-php/tree/v15.39.0"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/spawnia",
+                    "type": "github"
+                },
+                {
+                    "url": "https://opencollective.com/webonyx-graphql-php",
+                    "type": "open_collective"
+                }
+            ],
+            "time": "2026-10-25T16:45:38+00:00"
         }
     ],
     "packages-dev": [

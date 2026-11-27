@@ -1,0 +1,15 @@
+---
+Name: app-graphql
+---
+SilverStripe\Control\Director:
+  rules:
+    # Public, read-only content API consumed by the Nuxt build.
+    'graphql': '%$SilverStripe\GraphQL\Controller.default'
+---
+Name: app-graphql-schema
+---
+SilverStripe\GraphQL\Schema\Schema:
+  schemas:
+    default:
+      src:
+        - app/_graphql

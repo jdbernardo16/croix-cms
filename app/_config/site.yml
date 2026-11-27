@@ -1,0 +1,6 @@
+---
+Name: app-site-settings
+---
+SilverStripe\SiteConfig\SiteConfig:
+  extensions:
+    - App\Extensions\SiteSettingsExtension
