@@ -14,3 +14,57 @@ SilverStripe\CMS\Model\SiteTree:
 SilverStripe\SiteConfig\SiteConfig:
   extensions:
     - App\Extensions\BuildTriggerExtension
+
+# Versioned repeaters can be published independently from the page that owns
+# them, which changes the public GraphQL relations without a page publish.
+App\Models\Audience:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
+
+App\Models\BenchGroup:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
+
+App\Models\ContactStep:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
+
+App\Models\DisciplineCard:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
+
+App\Models\GalleryImage:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
+
+App\Models\ModelCard:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
+
+App\Models\Principle:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
+
+App\Models\ServicePackage:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
+
+App\Models\ServicePhase:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
+
+App\Models\StatItem:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
+
+App\Models\StepItem:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
+
+App\Models\TeamMember:
+  extensions:
+    - App\Extensions\BuildTriggerExtension
+
+App\Models\TimelineItem:
+  extensions:
+    - App\Extensions\BuildTriggerExtension

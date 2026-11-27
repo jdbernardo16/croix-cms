@@ -13,9 +13,11 @@ use Throwable;
  * Notifies the static-site build service when public content changes.
  *
  * Publish and unpublish events are queued and delivered at the end of the
- * request so a slow or unreachable hook can never block or fail the publish.
- * A 60 second debounce, keyed by hook URL, collapses a batch of publishes into
- * one build. {@see sendNow()} bypasses the debounce for the manual task.
+ * request. When the SAPI provides a finish-request API (PHP-FPM) the response
+ * is flushed to the client before the hook runs; otherwise the request worker
+ * waits for the hook, bounded by the 3 second timeout. A 60 second debounce,
+ * keyed by hook URL, collapses a batch of publishes into one build.
+ * {@see sendNow()} bypasses the debounce for the manual task.
  */
 class BuildTrigger
 {
@@ -38,6 +40,11 @@ class BuildTrigger
     private static bool $queued = false;
 
     /**
+     * Prevent an invalid hook from writing a configuration warning repeatedly.
+     */
+    private static bool $invalidUrlLogged = false;
+
+    /**
      * Queue a debounced build for the end of the current request.
      *
      * @param string $event Short event label included in the payload.
@@ -58,6 +65,7 @@ class BuildTrigger
             self::$queued = true;
 
             register_shutdown_function(static function () use ($url, $event): void {
+                self::finishRequest();
                 self::deliver($url, $event);
             });
         } catch (Throwable $e) {
@@ -79,7 +87,7 @@ class BuildTrigger
         if ($url === null) {
             return [
                 'success' => false,
-                'message' => sprintf('%s is not configured.', self::ENV_VAR),
+                'message' => sprintf('%s is not set to a valid http(s) URL.', self::ENV_VAR),
             ];
         }
 
@@ -88,6 +96,9 @@ class BuildTrigger
 
     /**
      * Read and validate the configured hook URL.
+     *
+     * Only absolute HTTP and HTTPS URLs are accepted, so a malformed value or
+     * a non-network scheme can never reach cURL.
      */
     private static function getHookUrl(): ?string
     {
@@ -99,7 +110,29 @@ class BuildTrigger
 
         $url = trim($url);
 
-        return $url === '' ? null : $url;
+        if ($url === '') {
+            return null;
+        }
+
+        $scheme = parse_url($url, PHP_URL_SCHEME);
+        $isHttp = is_string($scheme) && in_array(strtolower($scheme), ['http', 'https'], true);
+
+        if (filter_var($url, FILTER_VALIDATE_URL) === false || !$isHttp) {
+            if (!self::$invalidUrlLogged) {
+                self::$invalidUrlLogged = true;
+                self::log(
+                    'warning',
+                    sprintf(
+                        '%s must be a valid http(s) URL. Build triggers are disabled until it is corrected.',
+                        self::ENV_VAR
+                    )
+                );
+            }
+
+            return null;
+        }
+
+        return $url;
     }
 
     /**
@@ -119,6 +152,25 @@ class BuildTrigger
         $cache->set($key, time(), self::DEBOUNCE_SECONDS);
 
         return true;
+    }
+
+    /**
+     * Flush the response to the client before running the hook when possible.
+     *
+     * SAPIs without a finish-request API (CLI, Apache mod_php) have no way to
+     * release the client, so their worker waits for delivery up to the timeout.
+     */
+    private static function finishRequest(): void
+    {
+        if (!function_exists('fastcgi_finish_request')) {
+            return;
+        }
+
+        try {
+            fastcgi_finish_request();
+        } catch (Throwable) {
+            // Delivery still proceeds; the response may remain open until shutdown ends.
+        }
     }
 
     /**
@@ -142,7 +194,7 @@ class BuildTrigger
                 'event' => $event,
             ], JSON_THROW_ON_ERROR);
 
-            curl_setopt_array($handle, [
+            $options = [
                 CURLOPT_POST => true,
                 CURLOPT_POSTFIELDS => $payload,
                 CURLOPT_HTTPHEADER => [
@@ -153,8 +205,19 @@ class BuildTrigger
                 CURLOPT_CONNECTTIMEOUT => self::TIMEOUT_SECONDS,
                 CURLOPT_TIMEOUT => self::TIMEOUT_SECONDS,
                 CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_POSTREDIR => CURL_REDIR_POST_ALL,
                 CURLOPT_MAXREDIRS => 3,
-            ]);
+            ];
+
+            if (defined('CURLOPT_PROTOCOLS_STR')) {
+                $options[CURLOPT_PROTOCOLS_STR] = 'http,https';
+                $options[CURLOPT_REDIR_PROTOCOLS_STR] = 'http,https';
+            } else {
+                $options[CURLOPT_PROTOCOLS] = CURLPROTO_HTTP | CURLPROTO_HTTPS;
+                $options[CURLOPT_REDIR_PROTOCOLS] = CURLPROTO_HTTP | CURLPROTO_HTTPS;
+            }
+
+            curl_setopt_array($handle, $options);
 
             $body = curl_exec($handle);
             $error = curl_error($handle);

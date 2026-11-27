@@ -105,11 +105,11 @@ requests.
 ## Build webhook
 
 Set `CROIX_BUILD_HOOK` to the static-site build service webhook URL (for
-example `https://build-hook.example.com/trigger`). When it is empty or missing,
-no requests are made.
+example `https://build-hook.example.com/trigger`). It must be an absolute
+HTTP(S) URL; any other value is treated as unset and logs one configuration
+warning. When it is empty or missing, no requests are made.
 
-Publishing or unpublishing any page, and saving `SiteConfig` (global details and
-navigation), queues a `POST` with a small JSON body:
+A queued trigger sends a `POST` with a small JSON body:
 
 ```json
 { "source": "croix-cms", "event": "publish" }
@@ -117,9 +117,17 @@ navigation), queues a `POST` with a small JSON body:
 
 Delivery rules:
 
-- The request runs in `register_shutdown_function`, so the publish request and
-  the CMS response are never blocked by a slow build service.
-- A 3 second connection/total timeout bounds the hook call.
+- Publishing or unpublishing a page, saving `SiteConfig`, or publishing a
+  versioned repeater (`TeamMember`, `GalleryImage`, and the other owned models)
+  queues the hook. It runs in `register_shutdown_function` after the publish has
+  completed, so the publish itself is never delayed by the build service.
+- Where the SAPI exposes `fastcgi_finish_request()` (PHP-FPM), the response is
+  flushed to the client before the hook runs. On SAPIs without a
+  finish-request API (CLI, Apache mod_php) the worker remains busy until the
+  hook finishes; the 3 second connection/total timeout bounds that residual
+  delay.
+- Redirects are followed only as POST requests and only to HTTP/HTTPS, so a
+  redirect cannot downgrade the method or switch schemes.
 - A 60 second debounce, keyed by the hook URL, collapses batch publishes into
   one build. The debounce is stored in the `BuildTrigger` cache, so it works
   across web and CLI processes that share the same temp directory.
