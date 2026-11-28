@@ -53,6 +53,7 @@ class HeadlessPreviewExtension extends Extension
     {
         // The split/preview mode renders the CMS template, not the Nuxt site.
         $form->removeExtraClass('cms-previewable');
+        $form->Fields()->removeByName('SilverStripeNavigator');
 
         $record = $form->getRecord();
 
