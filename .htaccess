@@ -6,7 +6,7 @@
     RewriteEngine On
 
     # Deny application, dependency, and VCS paths.
-    RewriteRule ^(vendor|app|themes|silverstripe-cache|\.graphql-generated|scripts|tests|_resources|\.git)(/|$) - [F,L,NC]
+    RewriteRule ^(vendor|app|themes|silverstripe-cache|\.graphql-generated|scripts|tests|\.git)(/|$) - [F,L,NC]
 
     # Do not forward requests that are already under public/.
     RewriteCond %{REQUEST_URI} !^/public/
