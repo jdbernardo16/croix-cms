@@ -1,0 +1,8 @@
+---
+Name: app-headless-preview
+---
+# The public site is a static Nuxt build, so CMS preview mode is meaningless.
+# The extension removes it and links each page to its published Nuxt page.
+SilverStripe\CMS\Controllers\CMSMain:
+  extensions:
+    - App\Extensions\HeadlessPreviewExtension

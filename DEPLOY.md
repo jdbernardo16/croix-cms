@@ -103,10 +103,18 @@ Create `.env` in the project root, one level above the docroot, from
 | `SS_DEFAULT_ADMIN_USERNAME` | first admin, created by `db:build` |
 | `SS_DEFAULT_ADMIN_PASSWORD` | first admin password |
 | `CROIX_BUILD_HOOK` | Cloudflare deploy hook URL (§8); empty disables it |
+| `CROIX_SITE_URL` | published Nuxt base URL, used by the CMS "View live page" link |
 
 `CROIX_BUILD_HOOK` is a secret — it can start production builds. Keep `.env`
 out of git, out of the docroot, and out of shared archives. Restrict it on the
 server: `chmod 600 .env` with a 750 parent directory.
+
+The CMS is admin-only: the committed root `.htaccess` (restricted-docroot
+fallback) redirects every front-end path to `/admin`, and only `/admin`,
+`/Security`, `/_resources`, `/assets`, `/graphql`, `/api`, `/.well-known`,
+`/favicon.ico`, and `/robots.txt` are served directly. Set `CROIX_SITE_URL` to
+the published site base so the **View live page** link on the edit form points
+at the Nuxt deployment; CMS preview mode is disabled.
 
 ## 5. Database and GraphQL schema
 

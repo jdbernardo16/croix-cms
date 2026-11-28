@@ -54,7 +54,16 @@ A local `.env` may also be copied from the workspace root (`cp ../.env .env`).
 Environment keys, by name only — see `.env.example`:
 `SS_DATABASE_CLASS`, `SS_DATABASE_SERVER`, `SS_DATABASE_USERNAME`,
 `SS_DATABASE_PASSWORD`, `SS_DATABASE_NAME`, `SS_ENVIRONMENT_TYPE`,
-`SS_DEFAULT_ADMIN_USERNAME`, `SS_DEFAULT_ADMIN_PASSWORD`, `CROIX_BUILD_HOOK`.
+`SS_DEFAULT_ADMIN_USERNAME`, `SS_DEFAULT_ADMIN_PASSWORD`, `CROIX_BUILD_HOOK`,
+`CROIX_SITE_URL`.
+
+`CROIX_SITE_URL` is the base URL of the published Nuxt site
+(`https://croix.jdbernardo16.workers.dev` by default). It powers the **View
+live page** link on every page's edit form; CMS preview mode is disabled
+because the public site is a static build. The committed root `.htaccess`
+(restricted-docroot fallback) also redirects every front-end path to `/admin`:
+only `/admin`, `/Security`, `/_resources`, `/assets`, `/graphql`, `/api`,
+`/.well-known`, `/favicon.ico`, and `/robots.txt` are served directly.
 
 ## Seeding content
 

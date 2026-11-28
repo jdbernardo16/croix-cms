@@ -53,6 +53,9 @@ class SiteSettingsExtension extends Extension
 
     public function updateCMSFields(FieldList $fields): void
     {
+        // The record editor below replaces the auto-scaffolded has_many tab.
+        $fields->removeByName('NavItems');
+
         $fields->addFieldsToTab('Root.SiteSettings', [
             UploadField::create('Wordmark', 'Wordmark (header logo)')
                 ->setFolderName('Uploads/Settings')

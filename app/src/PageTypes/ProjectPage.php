@@ -155,7 +155,13 @@ class ProjectPage extends Page
         $fields = parent::getCMSFields();
 
         // Every part of this page is a typed field; no free-form content.
-        $fields->removeByName(['Content', 'Metadata', 'SeedKey']);
+        // The gallery repeater replaces the auto-scaffolded has_many tab.
+        $fields->removeByName([
+            'Content',
+            'Metadata',
+            'SeedKey',
+            'Gallery',
+        ]);
 
         // Replace the scaffolded upload field so seed assets keep a known folder.
         $fields->replaceField(

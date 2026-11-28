@@ -8,6 +8,13 @@
     # Deny application, dependency, and VCS paths.
     RewriteRule ^(vendor|app|themes|silverstripe-cache|\.graphql-generated|scripts|tests|\.git)(/|$) - [F,L,NC]
 
+    # Headless CMS: the public site is a static Nuxt build served elsewhere,
+    # so every front-end path belongs to the CMS admin. Only the admin, its
+    # login and resources, and the content API stay reachable.
+    RewriteCond %{REQUEST_URI} !^/(admin|Security|_resources|assets|graphql|api|\.well-known)(/|$) [NC]
+    RewriteCond %{REQUEST_URI} !^/(favicon\.ico|robots\.txt)$ [NC]
+    RewriteRule ^ /admin [R=302,L]
+
     # Do not forward requests that are already under public/.
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]

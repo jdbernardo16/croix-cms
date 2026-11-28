@@ -206,7 +206,14 @@ class HomePage extends Page
         $fields = parent::getCMSFields();
 
         // Every part of this page is a typed field; no free-form content.
-        $fields->removeByName(['Content', 'Metadata']);
+        // The repeaters below replace the auto-scaffolded has_many tabs.
+        $fields->removeByName([
+            'Content',
+            'Metadata',
+            'DisciplineCards',
+            'StatItems',
+            'StepItems',
+        ]);
 
         // Replace the scaffolded upload fields so seed assets keep a known folder.
         foreach (['HeroImage' => 'Hero image', 'ProofImage' => 'Proof image'] as $name => $label) {

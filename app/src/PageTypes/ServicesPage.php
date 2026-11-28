@@ -144,7 +144,15 @@ class ServicesPage extends Page
         $fields = parent::getCMSFields();
 
         // Every part of this page is a typed field; no free-form content.
-        $fields->removeByName(['Content', 'Metadata', 'OGImage']);
+        // The repeaters below replace the auto-scaffolded has_many tabs.
+        $fields->removeByName([
+            'Content',
+            'Metadata',
+            'OGImage',
+            'Audiences',
+            'ServicePackages',
+            'ServicePhases',
+        ]);
 
         $fields->addFieldsToTab('Root.Hero', [
             TextField::create('HeroSection', $this->fieldLabel('HeroSection')),

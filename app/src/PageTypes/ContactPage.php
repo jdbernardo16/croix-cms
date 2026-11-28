@@ -108,7 +108,13 @@ class ContactPage extends Page
         $fields = parent::getCMSFields();
 
         // Every part of this page is a typed field; no free-form content.
-        $fields->removeByName(['Content', 'Metadata', 'OGImage']);
+        // The repeater below replaces the auto-scaffolded has_many tab.
+        $fields->removeByName([
+            'Content',
+            'Metadata',
+            'OGImage',
+            'ContactSteps',
+        ]);
 
         $fields->addFieldsToTab('Root.Hero', [
             TextField::create('HeroSection', $this->fieldLabel('HeroSection')),
