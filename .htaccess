@@ -1,2 +1,24 @@
-RewriteEngine On
-RewriteRule ^(.*)$ public/$1
+# Restricted-docroot fallback: the hosting docroot is the project root,
+# so sensitive files must be denied before requests are forwarded into public/.
+# Prefer pointing the docroot at public/ instead; this file is the fallback.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Deny application, dependency, and VCS paths.
+    RewriteRule ^(vendor|app|themes|silverstripe-cache|\.graphql-generated|scripts|tests|_resources|\.git)(/|$) - [F,L,NC]
+
+    # Do not forward requests that are already under public/.
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Deny environment, Composer, and config files wherever they appear.
+<FilesMatch "^(\.env.*|composer\.(json|lock)|phpcs\.xml\.dist|web\.config)$">
+    Require all denied
+</FilesMatch>
+
+# Keep the CMS out of search indexes even before public/.htaccess runs.
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
